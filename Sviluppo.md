@@ -1,14 +1,20 @@
 ## Compilare
 
-Serve il [.NET 8 SDK](https://dotnet.microsoft.com/download).
+Serve il [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```
 git clone https://github.com/bugeo/ciclodraft
-cd ciclodraft
+cd ciclodraft/src
 dotnet run -c Release
 ```
 
-Eseguibile Windows in un solo file:
+Con Visual Studio 2026 apri `src/CicloDraft.sln` e premi F5.
+
+Struttura del repository: `src/` il programma (codice, temi, esempi in `src/samples`, script per il Mac in
+`src/packaging`) e la soluzione `src/CicloDraft.sln`, `docs/` il sito web pubblicato con GitHub Pages.
+I comandi qui sotto si lanciano dalla cartella `src`.
+
+Eseguibile Windows in un solo file (dalla cartella `src`):
 
 ```
 dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o pub
@@ -21,7 +27,18 @@ dotnet publish -c Release -r osx-arm64 --self-contained -o pub
 python3 packaging/make_mac_app.py pub CicloDraft-mac.zip
 ```
 
-La cartella `modelli` (rimozione delle auto nel fotoinserimento, circa 350 MB) non è nel repository: va copiata accanto all'eseguibile.
+I modelli per la rimozione delle auto (circa 335 MB) non sono nel repository: stanno nella release `modelli-v1` e il programma li
+scarica la prima volta che servono (`IO/ModelDownloader.cs`, con le impronte SHA-256 dei quattro file). Per pubblicarli o
+aggiornarli c'è `script/pubblica_modelli.bat`. Con la variabile `CICLODRAFT_MODELLI_URL` si può usare un altro indirizzo.
+
+## Compilazione automatica
+
+Su GitHub la compilazione è automatica (`.github/workflows/compila.yml`):
+
+- a ogni push che cambia `src/` GitHub esegue la prova automatica e compila `CicloDraft.exe` e le due app per Mac;
+  i file si scaricano dalla scheda **Actions**, nella compilazione, sotto *Artifacts* (per 30 giorni);
+- con un tag `v1.2.3` (script `pubblica_versione`) crea anche la release **CicloDraft 1.2.3** con i tre file, che
+  diventa l'ultima versione: è quella del pulsante *Scarica* del sito.
 
 ## Note e prove automatiche
 
@@ -39,17 +56,33 @@ La cartella `modelli` (rimozione delle auto nel fotoinserimento, circa 350 MB) n
 
 ## Struttura del codice
 
+Nel repository il codice sta nella cartella `src` e il sito web nella cartella `docs`; i percorsi qui sotto sono dentro `src`.
+
 | Cartella | Contenuto |
 |---|---|
 | `Geometry/Geo.cs` | polilinee: progressive, tratti, proiezione, offset a larghezza variabile, pulizia cappi |
 | `Model/Project.cs` | bordi, elementi parametrici, rigenerazione, misure |
 | `Model/Editor.cs` | logica di interazione (tracciamento, aggancio, scelta tratto, modifica) |
 | `Controls/MapCanvas.cs` | vista planimetrica e mouse |
+| `Controls/View3D.cs` | vista 3D della mappa (edifici che si nascondono davanti al progetto) |
+| `Controls/View3DUsers.cs` | persone e veicoli nella vista 3D |
+| `Model/CrossSection.cs`, `Controls/SectionView.cs` | sezioni stradali: calcolo e disegno (figure in scala) |
+| `Model/EditorAreas.cs` | scelta di aree ed elementi, *Crea elemento*, *Seleziona poligoni esistenti* |
+| `Model/EditorConvert.cs` | *Trasforma in*: un bordo, due bordi, interasse |
+| `Model/EditorGroups.cs` | gruppi e versioni |
+| `Model/RoadMarking.cs`, `Model/EditorMarkings.cs` | segnaletica orizzontale (stop, frecce, strisce pedonali), inverti inizio e fine, senso unico |
+| `Model/Driveway.cs`, `Model/EditorDriveways.cs` | passi carrai e area di manovra |
+| `Model/Maneuver.cs`, `Model/EditorManeuvers.cs` | manovra di un mezzo lungo un tracciato |
+| `IO/Wgs84.cs` | conversione in latitudine e longitudine (Street View) |
+| `IO/McpServer.cs`, `McpHost.cs`, `IO/McpBridge.cs`, `MainWindowMcp.cs`, `IO/ClaudeDesktopConfig.cs` | server MCP per gli assistenti AI |
 | `IO/` | lettura GeoPackage, scrittura DXF/CSV, file di progetto |
 | `IO/SourceData.cs`, `IO/ShpReader.cs` | lettura di file grandi (indice spaziale del GeoPackage) e shapefile |
 | `IO/GpkgClipper.cs` | ritaglio e scrittura del GeoPackage ridotto |
+| `IO/ProjectPackage.cs`, `SharePackageWindow.axaml`, `FileAssociations.cs` | pacchetto `.cicloz` (creazione ed estrazione), finestra «Condividi progetto», doppio clic sui file su Windows |
 | `ClipWindow.axaml`, `Controls/ClipCanvas.cs` | finestra *Ritaglia dati* |
 | `IO/Export3D.cs`, `IO/Textures.cs`, `Export3DWindow.axaml` | esportazione 3D in glTF/GLB, texture generate, finestra |
-| `IO/PhotoMatch.cs`, `IO/PhotoRender.cs`, `PhotoWindow.axaml`, `Controls/PhotoCanvas.cs`, `Controls/PickMapCanvas.cs` | fotoinserimento: calcolo della fotocamera, disegno sulla foto, finestra |
+| `IO/PhotoMatch.cs`, `IO/PhotoRender.cs`, `PhotoView.axaml`, `Controls/PhotoCanvas.cs`, `Controls/PickMapCanvas.cs` | fotoinserimento: calcolo della fotocamera, disegno sulla foto, finestra |
 | `IO/CarRemoval.cs` | rimozione delle auto: rilevamento (YOLOX), sagome (SAM), appoggio a terra e confronto con il progetto, ricostruzione (LaMa) con ONNX Runtime |
+| `IO/ModelDownloader.cs`, `ModelDownloadWindow.axaml` | download dei modelli per «Rimuovi auto» la prima volta che servono |
 | `MainWindow.axaml` | interfaccia |
+| `MainWindowPdf.cs`, `ExportPdfWindow.axaml` | esportazione PDF (planimetrie dei gruppi, sezioni, fotoinserimenti) |

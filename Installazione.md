@@ -11,10 +11,14 @@ Come avviare CicloDraft su Windows, su Mac o dal codice sorgente.
   xattr -cr /Applications/CicloDraft.app
   codesign --force --deep --sign - /Applications/CicloDraft.app
   ```
-  Poi si apre con un normale doppio clic. Per la rimozione delle auto copia la cartella `modelli`
-  accanto a `CicloDraft.app` (nella stessa cartella).
-- **Da sorgente** (Windows, macOS, Linux): installa .NET 8 SDK, poi nella cartella `CicloDraft`
-  esegui `dotnet run -c Release`.
+  Poi si apre con un normale doppio clic. I modelli per la rimozione delle auto si scaricano da soli la prima
+  volta che si usa «Rimuovi auto».
+- **Da sorgente** (Windows, macOS, Linux): installa .NET 10 SDK, poi nella cartella `src` del repository
+  esegui `dotnet run -c Release`. Con **Visual Studio 2026** (Visual Studio 2022 non supporta .NET 10; carico di lavoro
+  *Sviluppo di applicazioni desktop .NET*) apri `src/CicloDraft.sln` e premi F5; con Rider o VS Code basta aprire la
+  stessa soluzione o la cartella.
+- Per far provare il programma a qualcuno basta l'exe (o lo zip per Mac); per passargli un progetto vedi
+  [[Come funziona: dati e file|Come-funziona]] (servono il `.ciclo` e il `.gpkg`).
 - Per provare subito ci sono due GeoPackage in `samples`:
   - `esempio_via.gpkg`: via dritta di 200 m con edifici sui due lati (EPSG:3003);
   - `esempio_curve.gpkg`: via di circa 265 m con curve leggere, un restringimento graduale

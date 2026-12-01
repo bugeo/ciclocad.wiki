@@ -16,8 +16,9 @@ Il fotoinserimento disegna il progetto in prospettiva su una foto reale della vi
 
 Nel fotoinserimento:
 
-1. **Apri foto…** – una foto scattata ad altezza d'uomo (o uno screenshot di Street View solo per
-   studio: per pubblicarlo valgono le condizioni d'uso di Google). Indica sotto se è stata scattata
+1. **La foto** – si sceglie con *+ Nuovo* nel riquadro Fotoinserimenti e si apre alla massima larghezza:
+   una foto scattata ad altezza d'uomo (o uno screenshot di Street View solo per
+   studio: per pubblicarlo valgono le condizioni d'uso di Google). Indica a destra se è stata scattata
    a piedi (1,7 m), da Street View (2,5 m) o da una finestra.
 2. **Punti** – clic su un punto riconoscibile della foto, poi sullo stesso punto della mappa a destra
    (si aggancia ai vertici). Sopra la mappa: ⟲/⟳ ruotano la vista di 15° (anche Ctrl+rotella),
@@ -29,25 +30,38 @@ Nel fotoinserimento:
    *Quota = altezza edificio* se i dati hanno le altezze (DBGT: UN_VOL).
    Il programma calcola posizione, direzione, inclinazione e obiettivo della fotocamera e mostra
    l'errore di ogni punto (verde sotto 6 px). Un punto rosso è quasi sempre abbinato male.
+   **Reset** (in alto, prima dei passi) elimina, dopo conferma, tutti i punti, la fotocamera calcolata e la
+   deformazione e riparte dal passo 1; la maschera e la foto senza auto restano.
 3. **Verifica** – sulla foto compaiono gli edifici a terra (rosso), le gronde (giallo, se ci sono le
    altezze), i marciapiedi esistenti (azzurro) e il progetto (blu): devono combaciare.
 4. **Fotoinserimento** – il progetto con texture, cordoli e segnaletica; gli edifici lo coprono dove
-   serve e le ombre della foto vengono riportate sul progetto. Con **Maschera: dipingi** si colora
-   ciò che deve restare davanti (auto, persone, pali, alberi); *Gomma* per correggere.
-   Regola luminosità, ombre e opacità: con opacità 1 il progetto è pienamente coprente (dalla foto
-   prende solo le ombre ampie, non la trama della pavimentazione).
-   **▶ Anteprima** mostra subito il risultato nella vista grande (senza esportare); tieni premuto
-   *◐ Originale* per confrontare prima e dopo.
-5. **Rimuovi auto** – riconosce auto, furgoni, moto e persone nella foto, ne ritaglia la sagoma e,
-   con la fotocamera calcolata, la appoggia a terra: le auto che toccano i tracciati disegnati
-   (compresa la carrozzeria oltre le ruote visibili) vengono cancellate e la foto viene ricostruita
-   al loro posto, ombra compresa. Le altre auto e le persone restano e vengono aggiunte da sole alla
-   maschera, così passano davanti al progetto. Richiede circa un minuto; il risultato si salva
-   accanto alla foto (`foto.senza_auto.png`). La casella *Senza auto* passa dalla foto ripulita a
-   quella originale. Se il progetto cambia, premi di nuovo *Rimuovi auto*. I ritocchi fini si fanno
-   con la maschera e la gomma. Serve la cartella `modelli` accanto a `CicloDraft.exe` (circa 350 MB:
-   YOLOX-s per riconoscere gli oggetti, Segment Anything per le sagome, LaMa per la ricostruzione;
-   tutti con licenza Apache 2.0, funzionano senza internet).
+   serve e le ombre della foto vengono riportate sul progetto. Regola luminosità, ombre e opacità: con
+   opacità 1 il progetto è pienamente coprente (dalla foto prende solo le ombre ampie, non la trama della
+   pavimentazione).
+   **Deforma**: se il progetto non combacia perfettamente con la foto, premi *Deforma*: il pulsante
+   resta verde finché la modalità è attiva. Clicca quattro vertici sulla foto (per esempio i quattro angoli
+   di un tratto di marciapiede o di corsia disegnato): si crea un poligono. Trascinando i suoi vertici il
+   progetto si deforma in prospettiva, in modo che quei punti finiscano dove li porti; trascinando dentro il
+   poligono lo sposti tutto; cliccando fuori dal poligono ne inizi uno nuovo (la deformazione fatta resta).
+   La deformazione vale per tutto il progetto: scegli un poligono ampio, attorno alla parte che ti
+   interessa. Premi di nuovo *Deforma* (o Esc) per uscire: il poligono sparisce e la deformazione resta
+   applicata. Le auto e le persone davanti restano sopra al progetto. La deformazione si salva con il
+   fotoinserimento e vale anche per l'immagine esportata; **Annulla deformazione** riporta il progetto
+   com'era.
+5. **Rimuovi auto** (casella) – la prima volta che la spunti il programma riconosce auto, furgoni, moto
+   e persone nella foto, ne ritaglia la sagoma e, con la fotocamera calcolata, la appoggia a terra: le auto
+   che toccano i tracciati disegnati (compresa la carrozzeria oltre le ruote visibili) vengono cancellate e
+   la foto viene ricostruita al loro posto, ombra compresa. Le altre auto e le persone restano e passano
+   davanti al progetto. Il calcolo richiede circa un minuto e si salva accanto alla foto
+   (`foto.senza_auto.png`); dopo, la casella passa subito dalla foto ripulita a quella originale.
+   Servono quattro modelli (circa 335 MB: YOLOX-s per riconoscere gli oggetti, Segment Anything per le sagome,
+   LaMa per la ricostruzione; tutti con licenza Apache 2.0). **La prima volta** che spunti «Rimuovi auto» il
+   programma chiede se scaricarli: con *Scarica* li prende da GitHub (release `modelli-v1`) mostrando
+   l'avanzamento, controlla che ogni file sia integro e li mette nella cartella `modelli` accanto al programma
+   (sul Mac accanto a `CicloDraft.app`); se lì non si può scrivere, nella cartella dei dati dell'utente
+   (`%LOCALAPPDATA%\CicloDraft\modelli` su Windows). Un download interrotto riprende dal file a cui era
+   arrivato. Dopo, «Rimuovi auto» funziona senza internet. Chi ha già la cartella `modelli` può anche copiarla
+   a mano accanto al programma.
 6. **Esporta immagine…** – salva l'immagine finita e, accanto, `…_livello.png` con il solo progetto
    su fondo trasparente, per il fotoritocco.
 

@@ -1,11 +1,18 @@
 **[[CicloDraft|Home]]**
 
 - [[Installazione|Installazione]]
+- [[Come funziona: dati e file|Come-funziona]]
 - [[Flusso di lavoro|Flusso-di-lavoro]]
 - [[Modificare un elemento|Modificare-un-elemento]]
-- [[Esportazione (DXF, CSV, 3D)|Esportazione]]
+- [[Segnaletica orizzontale|Segnaletica]]
+- [[Ingombri: passi carrai e manovre|Passi-carrai]]
+- [[Gruppi|Gruppi]]
+- [[Sezioni stradali|Sezioni]]
+- [[Esportazione (DXF, CSV, 3D, PDF)|Esportazione]]
 - [[Fotoinserimento|Fotoinserimento]]
-- [[Comandi della vista|Comandi-della-vista]]
+- [[Disegni e note|Disegni-e-note]]
+- [[Comandi della vista e vista 3D|Comandi-della-vista]]
+- [[Server MCP (assistenti AI)|Server-MCP]]
 - [[Sviluppo|Sviluppo]]
 
 ---
