@@ -12,7 +12,7 @@ strada, e a tenerne **più versioni** nello stesso progetto, da accendere e speg
 - **+ Nuovo** crea un gruppo vuoto con un nome predefinito (*Gruppo 1*, *Gruppo 2*…); l'elemento selezionato, se
   c'è, ci entra subito, e il nome è subito pronto da scrivere. Per cambiarlo dopo c'è la **matita** (oppure doppio clic sul nome)
   (Invio conferma, Esc annulla).
-- **Gruppi** (in alto sulla mappa, accanto ad *Aggiungi elemento*, con l'occhio aperto o chiuso): mostra o nasconde i
+- **Gruppi** (in basso a sinistra sulla mappa, con l'occhio aperto o chiuso): mostra o nasconde i
   bordi colorati degli elementi dei gruppi; con l'occhio chiuso la mappa appare come se i gruppi non ci fossero. Se è selezionato un singolo gruppo, il pulsante annulla anche la selezione.
 - Ogni gruppo occupa due righe, separate da una linea sottile dal gruppo successivo: nella prima occhio, colore e nome;
   nella seconda **E** con il numero di elementi (es. *E3*), poi i comandi (matita, +, nuova versione, cestino).

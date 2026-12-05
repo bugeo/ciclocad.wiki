@@ -12,6 +12,7 @@ persone e veicoli, segnaletica orizzontale, ingombri dei passi carrai e delle ma
 ## Pagine
 
 - [[Installazione|Installazione]]
+- [[Dove scaricare i dati del tuo comune|Dati-cartografici-regionali]]
 - [[Come funziona: dati e file|Come-funziona]]
 - [[Flusso di lavoro|Flusso-di-lavoro]]
 - [[Modificare un elemento|Modificare-un-elemento]]

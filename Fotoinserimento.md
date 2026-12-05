@@ -10,7 +10,8 @@ Il fotoinserimento disegna il progetto in prospettiva su una foto reale della vi
   dall'elenco (la foto e i suoi file restano dove sono).
 - Sulla mappa ogni fotoinserimento con la fotocamera calcolata ha un'**icona con l'occhio** nel punto di
   ripresa, con il cono verde nella direzione in cui guarda la fotocamera: clic sull'icona per aprirlo.
-  *Visualizza → Icone dei fotoinserimenti* le mostra o le nasconde.
+  *Foto ins.* (in basso a sinistra sulla mappa) o *Visualizza → Icone dei fotoinserimenti* le
+  mostra o le nasconde.
 - L'elenco si salva nel progetto (`.ciclo`, con il percorso della foto anche relativo alla cartella del
   progetto). Punti, fotocamera, maschera e foto senza auto si salvano da soli accanto alla foto.
 

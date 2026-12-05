@@ -29,7 +29,7 @@ sulla mappa, attive o no; DXF con o senza contesto, con o senza etichette). Il r
 guida di SpeedVision). A sinistra stanno *Livelli*, poi le schede **Gruppi (n) · Foto ins. (n) · Sezioni (n) · Elementi (n)** (tra
 parentesi quante voci ci sono; si vede un riquadro alla volta). I riquadri per
 aggiungere o modificare un elemento compaiono a destra, sopra la mappa, solo quando servono: la mappa
-resta sempre a tutta larghezza. Sulla mappa: **+ Aggiungi elemento**, **+ Segnaletica** e **+ Ingombri** in alto al centro; in basso a destra **3D**, **Adatta vista**, la rotazione
+resta sempre a tutta larghezza. Sulla mappa: **+ Aggiungi elemento**, **+ Segnaletica** e **+ Ingombri** in alto al centro; in basso a sinistra i pulsanti per mostrare o nascondere **Gruppi**, **Etichette**, **Sezioni** e **Foto ins.** (con sopra la scala); in basso a destra **3D**, **Adatta vista**, la rotazione
 e gli strumenti penna e testo.
 
 1. **Avvio** – al centro della mappa: *Apri progetto…* (un `.ciclo` salvato) oppure
