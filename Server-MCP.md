@@ -59,7 +59,7 @@ sui file `.ciclo` (si salvano con `salva_progetto`; se il progetto è aperto nel
 | `nuova_versione_gruppo` | copia il gruppo in «Nome – versione N» e nasconde l'originale |
 | `elimina_gruppo` | elimina il gruppo; gli elementi restano, senza gruppo |
 | `salva_progetto` | salva il `.ciclo` (stesso file o un altro) |
-| `condividi_progetto` / `apri_cicloz` | crea un pacchetto `.cicloz` (progetto, GeoPackage, fotoinserimenti) o ne estrae e apre uno |
+| `condividi_progetto` / `apri_cicloz` | crea un pacchetto `.ciclozip` (progetto, GeoPackage, fotoinserimenti) o ne estrae e apre uno |
 | `progetti_recenti` | i progetti aperti di recente nel programma (per trovare quello su cui lavori) |
 | `elenco_note` | i tratti disegnati con la penna e le note di testo: colore, punti, lunghezza, testo, elementi vicini |
 | `disegna_lungo_nota` | nuovo elemento usando un tratto come linea (bordo, interasse o poligono) |

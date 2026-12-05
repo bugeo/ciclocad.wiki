@@ -16,7 +16,7 @@ o si condivide un progetto.
    veicoli e gli edifici che si nascondono da soli, **fotoinserimenti** del progetto sulle foto della via,
    **Street View** nel punto (doppio clic con il tasto destro).
 5. **Salvataggio e condivisione** – il progetto va in un file `.ciclo`, accanto al suo GeoPackage; per mandarlo a
-   qualcuno c'è il pacchetto `.cicloz`, un solo file con progetto, GeoPackage e fotoinserimenti.
+   qualcuno c'è il pacchetto `.ciclozip`, un solo file con progetto, GeoPackage e fotoinserimenti.
 6. **Esportazione** – DXF per il CAD, CSV per il computo, GLB per il rendering, PDF con tavole, sezioni e foto.
 
 Ogni passo è spiegato nelle pagine [[Flusso di lavoro|Flusso-di-lavoro]], [[Gruppi|Gruppi]],
@@ -118,19 +118,19 @@ Per riaprire un progetto su un altro computer servono **sia il `.ciclo` sia il `
 disegno, il GeoPackage la cartografia su cui è disegnato. Senza il GeoPackage mancherebbero gli edifici, i ruoli
 dei livelli e l'origine delle coordinate. Se ci sono fotoinserimenti servono anche le foto con i loro file.
 
-Il modo più semplice è un **pacchetto `.cicloz`**, un unico file con tutto il progetto:
+Il modo più semplice è un **pacchetto `.ciclozip`**, un unico file con tutto il progetto:
 
-1. *File → Condividi progetto (.cicloz)…*: la finestra mostra che cosa entra nel pacchetto e quanto pesa. Il
+1. *File → Condividi progetto (.ciclozip)…*: la finestra mostra che cosa entra nel pacchetto e quanto pesa. Il
    progetto e il GeoPackage ci sono sempre, intero e senza ritagli. Si possono togliere i **fotoinserimenti** o
    solo le **foto senza auto**, che sono le più pesanti e si possono ricalcolare con «Rimuovi auto».
-2. Il file `.cicloz` si manda come un qualsiasi allegato: per email, con un servizio di trasferimento file, su una
+2. Il file `.ciclozip` si manda come un qualsiasi allegato: per email, con un servizio di trasferimento file, su una
    chiavetta.
 3. Chi lo riceve lo apre con *File → Apri progetto…* oppure con un **doppio clic** sul file. Il programma chiede
    **dove metterlo**, crea lì una cartella con il nome del progetto, ci estrae tutto e apre il progetto. Se la
    cartella esiste già ne crea una nuova (*nome (2)*), senza sovrascrivere niente. Da quel momento è un progetto
-   normale e si salva nella sua cartella. Per rimandarlo indietro si crea un nuovo `.cicloz`.
+   normale e si salva nella sua cartella. Per rimandarlo indietro si crea un nuovo `.ciclozip`.
 
-Dentro, il `.cicloz` è un normale archivio **zip**:
+Dentro, il `.ciclozip` è un normale archivio **zip**:
 
 ```
 via_roma.ciclo            il progetto, con i percorsi relativi al pacchetto
@@ -147,7 +147,7 @@ Le foto con lo stesso nome che vengono da cartelle diverse vengono rinominate (*
 
 Altre cose da sapere:
 
-- Il doppio clic su `.cicloz` e `.ciclo` funziona dopo aver avviato CicloDraft almeno una volta. Su Windows
+- Il doppio clic su `.ciclozip` e `.ciclo` funziona dopo aver avviato CicloDraft almeno una volta. Su Windows
   l'associazione punta all'ultimo eseguibile avviato. Sul Mac la dichiara l'app stessa.
 - Senza pacchetto si può anche copiare a mano il `.ciclo` e il `.gpkg` **nella stessa cartella**. Il GeoPackage si
   cerca prima nel percorso salvato, poi nella cartella del progetto con lo stesso nome; se non lo trova, il programma
