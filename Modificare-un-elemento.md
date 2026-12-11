@@ -1,4 +1,4 @@
-![Elemento selezionato](https://raw.githubusercontent.com/bugeo/ciclodraft/main/docs/img/selezione.webp)
+![Elemento selezionato](https://raw.githubusercontent.com/bugeo/ciclocad/main/docs/img/selezione.webp)
 
 Clicca l'elemento sulla mappa o nell'elenco a sinistra. Si apre il riquadro dell'elemento: il titolo dice come è
 disegnato (*Poligono*, oppure *Tracciato › Bordo*, *› Interasse*, *› Riempimento*); sotto al nome c'è la tendina del
@@ -17,16 +17,22 @@ numero) e **Info** (estensione, superficie e larghezze).
   pista ciclabile bidirezionale da 2,5 m). Compaiono sulla mappa, nel 3D, nel
   fotoinserimento e nel DXF (layer `CD_SEGNALETICA`).
 - Sulla mappa l'etichetta di un parcheggio porta anche il numero dei **posti auto**, per esempio «Parcheggio 3 (P17)».
-- **Opzioni → Parcheggio**: la casella *Linee bianche degli stalli di sosta* (attiva in modo predefinito) mostra o
-  nasconde le linee degli stalli e le due linee continue lungo i lati lunghi; *Lunghezza degli stalli* (5,00 m
+- **Opzioni → Parcheggio** (filare, pettine e lisca; per il pettine e la lisca al posto della lunghezza c'è la **larghezza
+  degli stalli**, e per la lisca anche l'**angolo degli stalli**, da 20° a 90°): la casella *Linee degli stalli di sosta* (attiva in modo predefinito) mostra o
+  nasconde le linee degli stalli e le due linee continue lungo i lati lunghi; **Colore** sceglie il colore delle linee:
+  **Blu** (sosta a pagamento, predefinito, anche per i progetti fatti prima), **Bianco** (sosta libera) o **Giallo** (sosta riservata); *Lunghezza degli stalli* (5,00 m
   in modo predefinito) cambia la distanza tra le linee. Valgono sulla mappa, nel 3D, nel fotoinserimento
   e nel DXF (layer `CD_SEGNALETICA`) e si salvano nel progetto.
 - **Opzioni → Senso unico** (carreggiata e corsia tracciate): la strada si percorre dall'inizio alla fine della linea.
-  Sulla mappa compaiono delle frecce lungo l'elemento; nella vista 3D tutti i veicoli vanno in quel verso e la segnaletica
+  Le **corsie sono a senso unico di norma** (anche quelle dei progetti fatti prima); la casella lo toglie. Sulla mappa,
+  al centro dell'elemento, compare una freccia piena nel verso di marcia ogni 15 m circa (almeno una); nella vista 3D tutti i veicoli vanno in quel verso e la segnaletica
   si orienta da sola. Per cambiare verso: *Inverti inizio e fine*. Senza senso unico vale il doppio senso con la guida a
   destra (le corsie a destra della linea vanno avanti, quelle a sinistra indietro).
 - **Opzioni → Mista / Separata** (ciclopedonale): percorso misto, oppure separato da una striscia bianca
   continua a metà (sulla mappa, nel 3D, nel fotoinserimento e nel DXF).
+- **Opzioni → Tieni gli alberi dei livelli di base** (aiuola; attiva se non la cambi): gli alberi del GeoPackage che cadono
+  dentro l'aiuola restano, sulla mappa, nel 3D (alla quota dell'aiuola), nei fotoinserimenti e nella VR. Spenta, l'aiuola li
+  toglie come fanno gli altri elementi del progetto (che sostituiscono ciò che c'è sotto).
 - **Opzioni → Altezza** (marciapiede, aiuola e ciclopedonale): quota del piano sopra la strada, 0,15 m se non indicata.
   Vale nel modello 3D, nel fotoinserimento e nel disegno delle sezioni.
 - **Larghezza**: pulsanti −0,5 / −0,1 / +0,1 / +0,5, il campo numerico, oppure i tasti + e −.
@@ -35,7 +41,10 @@ numero) e **Info** (estensione, superficie e larghezze).
   il cambio e dove finisce: tra i due punti la larghezza varia gradualmente e oltre la fine resta quella
   nuova. Nell'elenco ogni variatore mostra la larghezza prima e dopo (es. «V1 6,00 → 7,00 m»): **+** e **−**
   allargano o restringono il tratto in uscita di 10 cm alla volta (non sotto 10 cm), il cestino lo
-  elimina. Per spostare l'inizio o la fine, trascina sulla mappa i pallini sul variatore (bianco = inizio,
+  elimina. Negli elementi con le strisce (carreggiata, corsie…) sotto c'è **Linee di mezzeria da qui** con **−** e
+  **+**: da quel variatore in avanti ci sono una linea in più o in meno. Nel tratto del variatore le linee che restano si
+  spostano per gradi; quelle in più cominciano alla fine del tratto, quelle in meno finiscono al suo inizio.
+  Per spostare l'inizio o la fine, trascina sulla mappa i pallini sul variatore (bianco = inizio,
   arancione = fine). Più variatori si sommano: per esempio un allargamento a metà via e poi un restringimento più
   avanti. Sulla mappa il tratto di passaggio è evidenziato in arancione. La fine può stare anche prima
   dell'inizio: in quel caso il cambio vale verso l'inizio della linea.
@@ -46,13 +55,24 @@ numero) e **Info** (estensione, superficie e larghezze).
   non vengono riportati sul bordo esterno, che resta regolare (predefinito 0: il bordo segue esattamente la
   linea; si alza a mano, per esempio a 1,00 m lungo facciate molto frastagliate). Il lato verso il muro segue sempre la facciata reale.
 - **Modifica la linea**: mostra i punti chiave della linea (quelli cliccati durante il disegno;
-  i vertici aggiunti da *Segui il contorno* lungo i muri non sono punti chiave e si ricalcolano):
+  i vertici aggiunti da *Segui il contorno* lungo i muri non sono punti chiave e si ricalcolano). Nel riquadro, in alto,
+  le caselle *Aggancia* e *Segui il contorno*; sotto la spiegazione dei comandi e, in fondo, il numero dei punti chiave
+  e la lunghezza:
   - **trascina** un punto per spostarlo (si aggancia a muri ed elementi);
   - **clic** su un punto e **Canc** per toglierlo;
   - **doppio clic** sulla linea per inserire un nuovo punto in quel tratto;
-  - **Prosegui dall'inizio** / **Prosegui dalla fine**, poi clic sulla mappa per aggiungere punti da
-    quel lato (le etichette «inizio» e «fine» indicano i due capi); Esc smette di aggiungere;
-  - **Salva** (o Invio) per chiudere la modifica. I punti verdi sono agganciati a un altro elemento.
+  - **Frecce ai capi**: in *Modifica linea* ai due capi della linea c'è una freccia bianca in un pallino verde
+    («Clicca per proseguire» passandoci sopra; al posto delle etichette «inizio» e «fine», che qui non ci sono). Un clic
+    sulla freccia nasconde tutti gli altri nodi e lascia solo i tre della vertebra di quel capo (interasse, bordo
+    sinistro, bordo destro), cerchiati in arancione, con la scritta «Clicca uno di questi 3 nodi per proseguire.» e il
+    puntatore a mano: un clic su uno di loro e si prosegue da lì; un clic altrove torna alla modifica della linea. Per
+    una linea non a interasse si prosegue subito da quel capo.
+  - dopo il clic sul nodo da cui proseguire, ogni clic sulla mappa aggiunge un punto: partendo dall'interasse si
+    disegna l'interasse; partendo da un nodo di bordo si disegna quel bordo (l'interasse si mette a metà larghezza e
+    ogni nuova vertebra è agganciata col nodo di quel bordo, all'elemento sotto o fermo sulla mappa). Doppio clic
+    (sull'ultimo punto) o Esc smettono di aggiungere;
+  - un **clic fuori** dalla linea e dall'elemento (senza trascinare), Invio o ✕ chiudono la modifica e si torna
+    all'elemento (non c'è più il pulsante *Salva*: le modifiche valgono subito). I punti verdi sono agganciati a un altro elemento.
   Si usa dall'elemento selezionato e anche in «Aggiungi elemento», dopo aver disegnato la linea e prima
   di premere «Prosegui».
 - **Aggiungi a sinistra / Aggiungi a destra** (in fondo al riquadro, per gli elementi tracciati):
@@ -70,7 +90,7 @@ numero) e **Info** (estensione, superficie e larghezze).
   *Aggiungi a sinistra / a destra*) e quello del senso unico. Larghezze, variatori di sezione ed elementi agganciati
   seguono. Se la linea è stata disegnata per l'elemento si inverte la linea stessa; se è condivisa con altri elementi
   (o l'elemento è riempito tra due bordi), l'elemento la percorre al contrario.
-- **Converti in poligono** (elementi tracciati): l'elemento diventa un poligono con il contorno che ha in
+- **Poligono** (in *Trasforma in*, in fondo alla scheda *Disegna*; elementi tracciati): l'elemento diventa un poligono con il contorno che ha in
   quel momento. Prima di convertire compare un avviso: **non si può tornare indietro**. Larghezza,
   variatori di sezione, strisce di mezzeria e lato non saranno più modificabili; restano tipo, nome e
   superficie, e con *Modifica la linea* si spostano i vertici del contorno. Gli elementi agganciati al suo
@@ -95,6 +115,16 @@ numero) e **Info** (estensione, superficie e larghezze).
   poligono** di quel tipo; gli elementi disegnati che facevano parte della scelta vengono sostituiti dai nuovi.
   Un gruppo che racchiude un vuoto non si può creare (il pulsante resta spento e la barra in basso dice
   perché). Un clic semplice o Esc annullano la scelta; Ctrl+Z annulla la creazione.
+- **Taglia** (cutter): con un elemento selezionato compare in alto sulla mappa, accanto a *+ Aggiungi*, il pulsante con
+  l'icona del cutter. Premuto (lo stato diventa *taglio elemento*), si fa clic su due punti, da una parte all'altra
+  dell'elemento; si vede la linea di taglio rossa. Al secondo clic l'elemento è **diviso in due**: il pezzo dove comincia
+  la sua linea tiene il nome, l'altro diventa un elemento nuovo dello stesso tipo, gruppo e opzioni, e resta selezionato (si può tagliare di nuovo
+  subito). Un **tracciato resta un
+  tracciato**: i due pezzi usano i due tratti della linea, con larghezze e variatori al loro posto. Gli elementi disegnati
+  lungo il suo bordo (per esempio una pista lungo il marciapiede) passano al pezzo su cui stanno, o seguono tutti e due se
+  li attraversano. Un **poligono** diventa due poligoni. Un riempimento diventa prima un poligono, poi si taglia. Se la
+  linea non attraversa l'elemento, la barra in basso lo dice e si rifanno i due punti. Esc, o di nuovo il pulsante,
+  annulla; Ctrl+Z annulla il taglio. Alberi, rotatorie e intersezioni non si tagliano.
 - *Elimina elemento* (o tasto Canc): con l'elemento se ne va anche la sua linea. Un elemento usato
   per riempire tra due elementi non si elimina finché non elimini prima quello; le linee che lo
   seguivano restano dov'erano.
@@ -103,4 +133,4 @@ Per ogni elemento il programma calcola **estensione** (lunghezza della linea dis
 **superficie**, **larghezza minima, massima e media** (misurate tra il bordo interno reale e il
 bordo esterno, ogni 10 cm circa). I totali per tipo si leggono nell'esportazione CSV.
 
-![Variatori di sezione](https://raw.githubusercontent.com/bugeo/ciclodraft/main/docs/img/variatori.webp)
+![Variatori di sezione](https://raw.githubusercontent.com/bugeo/ciclocad/main/docs/img/variatori.webp)

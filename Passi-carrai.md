@@ -1,10 +1,10 @@
 # Ingombri: passi carrai e manovre dei mezzi
 
-Il pulsante **＋ Ingombri** (in alto sulla mappa) ha due strumenti: **Passo carraio** e **Manovra mezzo**.
+Nel riquadro **＋ Aggiungi**, gruppo *Ingombri*, ci sono **Passo carraio** (a senso unico o a doppio senso) e **Manovra mezzo**.
 
 ## Passo carraio
 
-*＋ Ingombri → Passo carraio* serve a capire dove una sosta impedirebbe di entrare o uscire da un
+*＋ Aggiungi → Passo carraio* serve a capire dove una sosta impedirebbe di entrare o uscire da un
 ingresso carrabile, per esempio in una strada stretta. Si sceglie **Su strada a senso unico** o **Su strada a doppio senso**.
 
 Il passo carraio si disegna come una **T**:
@@ -38,7 +38,7 @@ nel DXF (layer `CD_PASSI_CARRAI` per la T, `CD_MANOVRE` per l'area).
 
 ## Manovra mezzo
 
-*＋ Ingombri → Manovra mezzo* mostra lo spazio che occupa un mezzo lungo un percorso qualsiasi (una svolta in un incrocio,
+*＋ Aggiungi → Manovra mezzo* mostra lo spazio che occupa un mezzo lungo un percorso qualsiasi (una svolta in un incrocio,
 l'ingresso in un cortile, un'inversione). Clic sui punti del percorso, doppio clic o Invio per finire, Backspace toglie
 l'ultimo punto, Esc annulla. La linea è il percorso del **centro dell'asse anteriore** (dove il conducente porta il mezzo): i punti cliccati
 fanno da guida e in ogni angolo il percorso diventa una **curva** con il raggio di sterzata minimo del mezzo (la spezzata
@@ -48,11 +48,10 @@ il mezzo parte allineato al primo tratto e le ruote posteriori lo inseguono, qui
 disegnate anche la sagoma di partenza e quella di arrivo.
 
 In **rosso** le parti che finiscono fuori dalla strada: marciapiedi, piste ciclabili, parcheggi, aiuole e gli **edifici**
-(livelli con ruolo *Muri abitazioni*). Un **cerchio rosso con il punto esclamativo** segna gli angoli dove i tratti vicini sono
+(livelli con ruolo *Muri abitazioni*). Alberi e filari non contano: le chiome stanno sopra il mezzo. Un **cerchio rosso con il punto esclamativo** segna gli angoli dove i tratti vicini sono
 troppo corti per la curva (raggio minimo 3,3 m per l'auto, 3,6 m per il furgone all'asse posteriore): lì serve allontanare
 i punti o una manovra in più tempi. Nel riquadro **Manovra mezzo**: il mezzo (**Auto** o **Furgone**, le stesse misure del passo carraio),
 **Inverti il verso del percorso**, lunghezza, superficie dell'ingombro e l'elenco di ciò che attraversa con i m².
 Trascina i punti per modificare il percorso, doppio clic sulla linea per aggiungerne uno, Ctrl+clic su un punto per
 toglierlo, trascina la linea per spostarla; Canc elimina la manovra. Si salva nel progetto, si annulla con Ctrl+Z e va nel
 PDF e nel DXF (layer `CD_MANOVRE_TRACCIATI` per il percorso, `CD_MANOVRE` per l'ingombro).
-

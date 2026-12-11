@@ -1,10 +1,10 @@
-CicloDraft include un server [MCP](https://modelcontextprotocol.io) (Model Context Protocol): un assistente
+CicloCAD include un server [MCP](https://modelcontextprotocol.io) (Model Context Protocol): un assistente
 AI come Claude lavora **sul progetto aperto nella finestra del programma**, come in Fusion 360. Legge elementi
 e misure, li modifica, ne disegna di nuovi ed esporta DXF, CSV e 3D; ogni modifica compare subito sulla mappa
 e si annulla con Ctrl+Z come le altre.
 
 **Collegare Claude Desktop (un clic).** Menu **Assistente AI → Collega a Claude Desktop…**, poi chiudi del tutto
-Claude Desktop (anche dall'icona vicino all'orologio) e riaprilo. Se sposti o rinomini CicloDraft, ripeti il
+Claude Desktop (anche dall'icona vicino all'orologio) e riaprilo. Se sposti o rinomini CicloCAD, ripeti il
 passaggio. Il programma deve essere aperto mentre usi l'assistente; se è chiuso, l'assistente riceve un
 messaggio che chiede di aprirlo.
 
@@ -13,7 +13,7 @@ messaggio che chiede di aprirlo.
 | Voce | Cosa fa |
 |---|---|
 | Server MCP attivo | acceso di default; spento, nessun assistente può toccare il progetto |
-| Collega a Claude Desktop… | aggiunge CicloDraft a `claude_desktop_config.json` (la versione precedente resta in `.bak`) |
+| Collega a Claude Desktop… | aggiunge CicloCAD a `claude_desktop_config.json` (la versione precedente resta in `.bak`) |
 | Copia indirizzo del server | copia `http://127.0.0.1:47821/mcp`, per gli assistenti che si collegano via HTTP |
 | Come collegare altri assistenti… | apre questa pagina |
 
@@ -21,19 +21,19 @@ messaggio che chiede di aprirlo.
 si collegano direttamente all'indirizzo copiato, per esempio:
 
 ```
-claude mcp add --transport http ciclodraft http://127.0.0.1:47821/mcp
+claude mcp add --transport http ciclocad http://127.0.0.1:47821/mcp
 ```
 
-Quelli che avviano un programma (stdio) usano `CicloDraft.exe --mcp` (su Mac
-`CicloDraft.app/Contents/MacOS/CicloDraft --mcp`): è un ponte che inoltra tutto alla finestra aperta.
+Quelli che avviano un programma (stdio) usano `CicloCAD.exe --mcp` (su Mac
+`CicloCAD.app/Contents/MacOS/CicloCAD --mcp`): è un ponte che inoltra tutto alla finestra aperta.
 
 **Come funziona.** Quando il programma è aperto ascolta su `127.0.0.1` (porta 47821, o la prima libera dopo)
-e scrive porta e numero di processo in `mcp.json`, nella cartella delle impostazioni (`%APPDATA%\CicloDraft`).
+e scrive porta e numero di processo in `mcp.json`, nella cartella delle impostazioni (`%APPDATA%\CicloCAD`).
 Accetta solo connessioni dal computer stesso e rifiuta le richieste di pagine web di altri siti. Ogni richiesta
 viene eseguita sulla finestra: Annulla e l'avviso delle modifiche non salvate funzionano come sempre.
 L'assistente non apre un altro file se ci sono modifiche non salvate.
 
-**Senza finestra.** `CicloDraft.exe --mcp-solo` è il vecchio server a sé stante: non apre finestre e lavora
+**Senza finestra.** `CicloCAD.exe --mcp-solo` è il vecchio server a sé stante: non apre finestre e lavora
 sui file `.ciclo` (si salvano con `salva_progetto`; se il progetto è aperto nel programma, questo lo ricarica).
 
 **Strumenti**
@@ -73,7 +73,7 @@ programma; il file si salva con Ctrl+S o con `salva_progetto`.
 
 1. nel programma disegna con la **penna** la linea lungo cui vuoi l'intervento (es. in rosso lungo la via) e,
    se vuoi, scrivi una nota con il **testo**;
-2. nella chat scrivi cosa vuoi, per esempio: «nel mio progetto CicloDraft, lungo la linea rossa voglio una
+2. nella chat scrivi cosa vuoi, per esempio: «nel mio progetto CicloCAD, lungo la linea rossa voglio una
    ciclabile bidirezionale da 2,50 m con un'aiuola da 1 m verso la carreggiata»;
 3. l'assistente legge i disegni (`elenco_note`) e crea gli elementi
    (`disegna_lungo_nota`, `affianca_elemento`, `modifica_elemento`…);

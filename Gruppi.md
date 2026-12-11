@@ -8,7 +8,8 @@ strada, e a tenerne **più versioni** nello stesso progetto, da accendere e speg
   - **Crea gruppo**: un nuovo gruppo con gli elementi scelti (il nome si può scrivere subito);
   - **Aggiungi a gruppo ▾**: l'elenco dei gruppi, ciascuno con il suo colore; gli elementi scelti vanno in quello.
   Un clic semplice o Esc annullano la scelta.
-- **Cerca…** (a sinistra di *+ Nuovo*, in tutte le schede della colonna di sinistra) filtra l'elenco per nome.
+- Ogni scheda della colonna di sinistra (Gruppi, Foto ins., Sezioni, Elementi) ha un riquadro **Cerca…**
+  a sinistra di *+ Nuovo*: filtra l'elenco per nome (per gli elementi anche per tipo).
 - **+ Nuovo** crea un gruppo vuoto con un nome predefinito (*Gruppo 1*, *Gruppo 2*…); l'elemento selezionato, se
   c'è, ci entra subito, e il nome è subito pronto da scrivere. Per cambiarlo dopo c'è la **matita** (oppure doppio clic sul nome)
   (Invio conferma, Esc annulla).
@@ -46,4 +47,3 @@ strada, e a tenerne **più versioni** nello stesso progetto, da accendere e speg
 - Nel riquadro dell'elemento (scheda *Disegna*) la tendina **Gruppo** sposta l'elemento in un altro gruppo o lo
   toglie da tutti (*Nessuno*).
 - Gruppi, nomi, colori e visibilità si salvano nel progetto e si possono annullare con Ctrl+Z.
-

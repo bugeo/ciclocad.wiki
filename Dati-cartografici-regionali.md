@@ -1,12 +1,12 @@
 # Dove scaricare i dati del tuo comune
 
-CicloDraft lavora meglio con il **database topografico** (DBT, DBGT, DBTR, BDTRE…) o la **carta tecnica regionale
+CicloCAD lavora meglio con il **database topografico** (DBT, DBGT, DBTR, BDTRE…) o la **carta tecnica regionale
 numerica** (CTRN) del tuo comune: edifici, marciapiedi, strade e alberi rilevati in scala 1:1.000–1:5.000. Quasi tutte
 le Regioni li danno gratis, di solito con licenza CC BY (va citata la fonte nelle tavole).
 
-**Come aprirli in CicloDraft.** Scarica il file e trascinalo sulla finestra, oppure *Apri dati…*. Si aprono così come
+**Come aprirli in CicloCAD.** Scarica il file e trascinalo sulla finestra, oppure *Apri dati…*. Si aprono così come
 arrivano: `.zip` (anche uno dentro l'altro), cartelle, GeoPackage, shapefile, DXF, GeoJSON, KML/KMZ, GML. Se il file è
-grande, CicloDraft propone di ritagliare solo la zona del progetto.
+grande, CicloCAD propone di ritagliare solo la zona del progetto.
 - **DWG**: aprilo nel programma CAD e salvalo come DXF.
 - **File Geodatabase (.gdb)**: aprilo in QGIS ed esportalo in GeoPackage.
 - **Solo servizio WFS**: in QGIS aggiungi il servizio, scegli i livelli e salvali in GeoPackage.
@@ -41,11 +41,11 @@ circolazione veicolare / carreggiate**, **assi stradali**, **aree verdi e alberi
 | Veneto | [IDT Veneto](https://idt2.regione.veneto.it/) | **CTRN** 1:5.000 / 1:10.000 per elemento, comune o provincia | DXF (Gauss-Boaga Ovest ed Est), shapefile (solo Ovest) | Gauss-Boaga |
 
 Nelle righe *da verificare* il portale esiste ma non siamo riusciti a confermare formato e copertura: se lo usi, scrivici
-cosa hai trovato (o apri una *issue* nel [repository](https://github.com/bugeo/ciclodraft/issues)) e aggiorniamo la tabella.
+cosa hai trovato (o apri una *issue* nel [repository](https://github.com/bugeo/ciclocad/issues)) e aggiorniamo la tabella.
 
 ## Note
 
-- La **CTRN in DXF** (Veneto, FVG, Toscana…) usa codici numerici per i layer, diversi da Regione a Regione: CicloDraft
+- La **CTRN in DXF** (Veneto, FVG, Toscana…) usa codici numerici per i layer, diversi da Regione a Regione: CicloCAD
   apre tutti i layer, ma quelli da tenere vanno scelti a mano guardando la legenda della Regione.
 - Molti comuni hanno un **DBT più recente** di quello regionale: chiedilo all'ufficio tecnico o al SIT comunale.
 - I link cambiano spesso. Se uno non funziona, cerca «geoportale» e il nome della Regione.

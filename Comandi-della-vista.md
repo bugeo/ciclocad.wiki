@@ -1,5 +1,5 @@
-Rotella = zoom · trascina con tasto destro o centrale = sposta · in assenza di selezione anche il
-trascinamento col tasto sinistro sposta la vista · Esc = annulla · *Adatta vista* = tutta la piantina (livelli visibili, elementi visibili e sezioni) al massimo
+Rotella = zoom · trascina con tasto destro o centrale = sposta · anche il trascinamento col tasto
+sinistro sposta la vista (pure con un elemento selezionato: un clic senza trascinare sceglie ciò che c'è sotto) · Esc = annulla · *Adatta vista* = tutta la piantina (livelli visibili, elementi visibili e sezioni) al massimo
 ingrandimento possibile, anche con il disegno ruotato, senza finire sotto i pulsanti e i riquadri aperti sopra la mappa.
 
 **Street View**: **doppio clic con il tasto destro** su un punto della mappa apre Google Street View nel browser, in quel
@@ -12,6 +12,14 @@ altre proiezioni di Gauss descritte nel GeoPackage; per gli altri la barra in ba
 si vede; l'occhio aperto o chiuso dice se è acceso: **Gruppi** (i bordi colorati degli elementi dei gruppi; spegnendolo si annulla anche la scelta di un singolo
 gruppo), **Etichette** (i nomi degli elementi e dei fotoinserimenti), **Sezioni** (le linee delle sezioni: quella aperta
 resta visibile; spente, non si selezionano dalla mappa ma dall'elenco) e **Foto ins.** (le icone dei fotoinserimenti).
+**Sconfinamenti**: quando un elemento entra dentro un altro, sulla mappa la parte sovrapposta è rossa e l'elemento che
+sconfina (il più piccolo dei due) ha il bordo rosso. Non contano la carreggiata, la rotatoria e l'intersezione (contengono
+corsie e parcheggi) e gli alberi; i bordi che si toccano o si sovrappongono di pochi centimetri (meno di 20 cm) non sono
+segnalati. Il rosso non compare nelle stampe e nelle esportazioni.
+**Filtra elementi** (icona del filtro) apre l'elenco dei tipi di elemento usati nel progetto, tutti accesi: si spegne
+ogni tipo con il suo flag, oppure *Nascondi tutti* e poi si riaccendono solo quelli voluti (*Mostra tutti* li rimette).
+Il filtro vale finché il progetto resta aperto; con qualche tipo spento il pulsante diventa verde e dice quanti sono
+nascosti. Come per i gruppi nascosti, gli elementi filtrati non entrano nemmeno nelle esportazioni.
 Etichette e fotoinserimenti si accendono anche dal menu *Visualizza*. Quando si apre una sezione i pulsanti salgono sopra
 il suo riquadro.
 
@@ -27,9 +35,42 @@ rialzati con i cordoli, segnaletica e alberi. Si guarda e basta: per disegnare e
 - **trascina** con il tasto destro o centrale per spostarti; **rotella** per avvicinarti o allontanarti;
 - *Adatta vista* inquadra il progetto, **⟲ +5°** e **⟳ −5°** ruotano la vista.
 
-Mentre ti sposti e ruoti, **gli edifici che coprono gli elementi disegnati si nascondono da soli**: al loro posto resta
-l'impronta grigia a terra, e ricompaiono appena non coprono più il progetto. Il pulsante in alto **Nascondi automaticamente
-edifici** (acceso in modo predefinito) attiva o spegne questo comportamento: spento, si vedono sempre tutti gli edifici.
+**Immagine fotorealistica**: in alto, con la vista 3D aperta, il pulsante **Immagine fotorealistica** calcola un'immagine
+dell'inquadratura di quel momento (stessi edifici nascosti, facciate e persone e veicoli come sono accesi) con un motore a
+raggi: luce del sole con ombre morbide, luce del cielo, un rimbalzo della luce tra le superfici, texture dei materiali
+(asfalto, lastre, resina, erba, facciate), foschia in lontananza, anti-aliasing. Si apre una finestra in cui l'immagine si
+affina passata dopo passata; si scelgono la **larghezza** (1920, 2560 o 3840 px; l'altezza segue le proporzioni della vista)
+e la **qualità** (*Anteprima*, 1 passata; *Buona*, 8; *Alta*, 32). Già la prima passata dà luci, ombre e colori
+definitivi; le passate in più rendono lisci i bordi degli oggetti (niente scalettature), le texture in lontananza e i bordi
+delle ombre: la differenza si vede ingrandendo l'immagine, poco a schermo intero. *Ferma qui* la tiene com'è, *Salva immagine…* la salva in PNG o JPEG, **Copia** la mette negli appunti (si incolla con Ctrl+V in Word, PowerPoint, nelle email…). Il calcolo
+usa tutti i processori del PC: una 1920 px di qualità *Buona* richiede in genere meno di un minuto.
+
+**Esporta per Blender**: in alto nella vista 3D. Si sceglie una cartella; CicloCAD ci crea `CicloCAD-Blender` con la
+scena (`scena.glb`, con tutte le texture e senza gli edifici che la vista sta nascondendo), persone e veicoli
+(`persone_veicoli.ply`, se sono accesi), l'inquadratura (`scena.json`) e lo script `scena.py`. Se Blender (3.6 o successivo)
+è installato, CicloCAD lo apre subito con la scena pronta: stessa inquadratura della vista 3D (1920 px di larghezza,
+proporzioni della vista), sole da sud-ovest con ombre morbide, cielo fisico, motore **Cycles** con 256 campioni e filtro del
+rumore, resa AgX, scheda video se c'è. Basta premere **F12**. Lo script salva anche `scena.blend` nella cartella: le volte
+dopo si apre direttamente quello. Nella cartella ci sono anche **Apri in Blender.bat** (apre Blender con la scena) e
+**Renderizza.bat** (fa il render senza aprire Blender e salva `render.png`). Su Mac, o se Blender non si trova: aprire
+Blender, scheda *Scripting*, aprire ed eseguire `scena.py`.
+Lo script crea per prima la camera e prepara ogni parte (scena, persone e veicoli, sole, cielo, Cycles, scheda video) in modo
+indipendente: se una non riesce le altre vanno avanti e la console di Blender scrive `CicloCAD: … NON riuscito`. Non
+tocca le preferenze di Blender. Ogni esportazione cancella la `scena.blend` precedente della cartella.
+
+**Render con Blender**: in alto nella vista 3D. Usa il Blender installato sul computer senza aprirlo: CicloCAD prepara la
+scena dell'inquadratura in una cartella di lavoro (`%LOCALAPPDATA%\CicloCAD\render-blender`), Blender la renderizza
+in background con Cycles e l'immagine compare nella finestra, con l'avanzamento (campioni e tempo che manca). Larghezza
+1920, 2560 o 3840 px; qualità *Bozza* (32 campioni), *Buona* (128) o *Alta* (512), tutte con il filtro del rumore. Cambiate
+dimensione o qualità, **Renderizza** rifà solo il render (la scena è già pronta). **Ferma** interrompe Blender, **Apri in
+Blender** apre la scena per ritoccarla, **Salva immagine…** la salva in PNG o JPEG, **Copia** la mette negli appunti. Se qualcosa non riesce, la finestra
+mostra le ultime righe della console di Blender. Se Blender non si trova: **Scarica Blender** apre il sito, **Indica
+blender.exe…** lo sceglie a mano (resta nelle impostazioni). La prima volta con la scheda video Blender può impiegare
+qualche minuto a prepararla.
+
+Il pulsante in alto **Nascondi automaticamente edifici** (spento in modo predefinito: si vedono tutti gli edifici), acceso,
+nasconde mentre ti sposti e ruoti **gli edifici che coprono gli elementi disegnati**: al loro posto resta l'impronta grigia a
+terra, e ricompaiono appena non coprono più il progetto.
 Il pulsante **Facciate** (acceso in modo predefinito) mostra o toglie le facciate disegnate: spento, gli edifici hanno colori
 uniformi e la vista è più leggera. Il pulsante **Persone e veicoli** mette nella scena gli utenti della strada, fermi: auto, moto, camion e corriere sulle
 corsie e sulle carreggiate che non hanno corsie disegnate sopra (le corsie e le carreggiate a senso unico nel verso della loro linea, dall'inizio alla fine; le carreggiate a doppio senso tenendo la destra), ciclisti sulle piste e sulle corsie ciclabili, pedoni sui
@@ -43,4 +84,4 @@ viene ingrandito come un'immagine già pronta, così la mappa resta fluida anche
 appena ti fermi (circa un decimo di secondo) lo sfondo viene ridisegnato nitido. Gli elementi
 disegnati sono sempre nitidi.
 
-![Vista ruotata](https://raw.githubusercontent.com/bugeo/ciclodraft/main/docs/img/rotazione.webp)
+![Vista ruotata](https://raw.githubusercontent.com/bugeo/ciclocad/main/docs/img/rotazione.webp)

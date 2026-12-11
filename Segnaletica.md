@@ -1,4 +1,4 @@
-In alto sulla mappa, accanto ad *Aggiungi elemento*, il pulsante **＋ Segnaletica** apre l'elenco dei segnali:
+Nel riquadro **＋ Aggiungi**, gruppo *Segnaletica*:
 
 - **Stop**: linea di arresto (50 cm) larga quanto la corsia e, prima, la scritta STOP (lettere alte 1,6 m);
 - **Freccia dritto**, **Freccia a destra**, **Freccia dritto e a destra** (frecce lunghe 4,5 m).
@@ -26,4 +26,6 @@ Il segnale posato resta selezionato e a destra si apre il riquadro **Segnaletica
 
 La segnaletica si salva nel progetto, si annulla con Ctrl+Z e compare nella vista 3D, nell'esportazione 3D e DXF
 (layer `CD_SEGNALETICA`, contorni chiusi), nel PDF e nei fotoinserimenti. Le misure sono quelle d'uso in città e sono
+indicative.
+
 indicative.

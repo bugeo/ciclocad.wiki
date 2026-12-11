@@ -1,7 +1,7 @@
 - **Esporta DXF…**: DXF ASCII R12 (apribile da AutoCAD, BricsCAD, DraftSight, LibreCAD, QGIS),
   unità **metri** (`$INSUNITS = 6`), coordinate nel sistema di riferimento del GeoPackage.
   Layer: `CD_INTERASSI` (le linee d'asse degli elementi disegnati dall'interasse), `CD_SEGNALETICA` (strisce di mezzeria), `CD_BORDI_STRADA` (progetti precedenti), `CD_MARCIAPIEDE`, `CD_PISTA_CICLABILE`, `CD_CARREGGIATA`, `CD_CORSIA`,
-  `CD_PARCHEGGIO`, `CD_AIUOLA`, `CD_CORSIA_CICLABILE`, `CD_SEPARATORE_GIALLO`, `CD_TESTI` (nome, lunghezza, superficie, larghezze) e, se richiesto,
+  `CD_PARCHEGGIO`, `CD_AIUOLA`, `CD_CORSIA_CICLABILE`, `CD_SEPARATORE_GIALLO`, `CD_SOSTA_BUS`, `CD_SEGNALETICA_GIALLA` (zig-zag e scritta BUS della sosta bus, stalli gialli), `CD_SEGNALETICA_BLU` (stalli blu), `CD_TESTI` (nome, lunghezza, superficie, larghezze) e, se richiesto,
   il contesto `CTX_MURI`, `CTX_MARCIAPIEDI`, `CTX_<livello>`. Ogni elemento è una polilinea chiusa.
 - **Esporta 3D…**: vedi sotto. I fotoinserimenti si fanno dal riquadro *Fotoinserimenti* a sinistra.
 - **Esporta PDF…**: si apre una finestra con l'elenco dei **gruppi** (tutti, nessuno o solo alcuni, con il numero
@@ -32,10 +32,11 @@ Twinmotion, Unreal, Unity, SketchUp, 3ds Max e nei visualizzatori web.
   portefinestre con balconcino in ferro; persiane chiuse con lesene e timpano) e quattro del piano terra (vetrine con
   tende di colori diversi e portoni; bugnato con portone e finestra con inferriata; portico ad archi; serrande). La
   larghezza delle finestre cambia da una variante all'altra; il numero di piani e di campate si adatta a ogni muro.
-  Cornice di gronda in cima, copertura in coppi. Le stesse facciate si vedono nella vista 3D e nei fotoinserimenti.
+  Cornice di gronda in cima e **tetto a falde** in coppi (sei tinte, da un edificio all'altro: coppi nuovi, aranciati,
+  scuri, sbiaditi, invecchiati, rossi): tutte le falde hanno la stessa pendenza (circa il 32 %), anche su
+  sagome irregolari e con cortili; colmi e compluvi seguono l'asse della sagoma e il colmo non sale oltre 3,5 m. Le stesse facciate si vedono nella vista 3D e nei fotoinserimenti.
 - **Alberi** dai punti del livello alberi (DBGT: `ALBERO`, tra i livelli consigliati del ritaglio),
   con dimensioni e forme variabili; quelli che cadono sul progetto vengono tolti.
-- **Lampioni** ogni 25 m sui marciapiedi del progetto, verso la strada.
 - **Simboli bici** dipinti ogni 25 m sulla pista (due, in versi opposti, se è bidirezionale).
 - **Sole** (luce direzionale da sud-ovest) già impostato.
 - Senza *Materiali realistici* la scena usa colori uniformi (file più leggero).

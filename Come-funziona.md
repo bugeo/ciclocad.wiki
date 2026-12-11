@@ -1,4 +1,4 @@
-Come lavora CicloDraft dietro le quinte: da quali dati parte, come li legge, che cosa salva e come si sposta
+Come lavora CicloCAD dietro le quinte: da quali dati parte, come li legge, che cosa salva e come si sposta
 o si condivide un progetto.
 
 ## Il procedimento, dall'inizio alla fine
@@ -32,7 +32,7 @@ Ogni passo è spiegato nelle pagine [[Flusso di lavoro|Flusso-di-lavoro]], [[Gru
   (`.shp`, `.dbf`, `.shx`, `.prj`).
 - **Coordinate reali**: si disegna nella stessa posizione della cartografia ufficiale. Il DXF esportato si
   sovrappone senza spostamenti alla carta tecnica, alle ortofoto e agli altri progetti.
-- **Si legge senza programmi esterni**: è un database SQLite, che CicloDraft apre direttamente e in sola lettura.
+- **Si legge senza programmi esterni**: è un database SQLite, che CicloCAD apre direttamente e in sola lettura.
 
 ## Che cosa contiene un file `.gpkg`
 
@@ -51,7 +51,7 @@ indicatori, codice del sistema di riferimento), seguita a volte dal rettangolo c
 geometria vera e propria in formato **WKB** (*Well-Known Binary*): punti, linee o poligoni con i buchi, con coordinate
 X, Y ed eventualmente Z.
 
-Che cosa ne fa CicloDraft:
+Che cosa ne fa CicloCAD:
 - legge i livelli di **linee e poligoni**; dei livelli di **punti** tiene solo gli **alberi**, che servono per il 3D;
 - cerca una colonna con l'**altezza** degli edifici (DBGT: `UN_VOL_AV`; altrimenti `ALTEZZA`, `HEIGHT`,
   `ALT_GRONDA`…) per il 3D e per il fotoinserimento;
@@ -61,7 +61,7 @@ Che cosa ne fa CicloDraft:
 
 ## Coordinate e conversione in metri
 
-CicloDraft misura tutto in **metri**: larghezze, superfici, quote e tolleranze di aggancio.
+CicloCAD misura tutto in **metri**: larghezze, superfici, quote e tolleranze di aggancio.
 
 - **Sistema proiettato** (il caso normale: Gauss-Boaga EPSG:3003/3004, UTM ETRS89 EPSG:25832/25833, RDN2008
   EPSG:6707/7791, WGS84/UTM 32632/32633…). Le coordinate sono già in metri e si usano così come sono.
@@ -118,16 +118,16 @@ Per riaprire un progetto su un altro computer servono **sia il `.ciclo` sia il `
 disegno, il GeoPackage la cartografia su cui è disegnato. Senza il GeoPackage mancherebbero gli edifici, i ruoli
 dei livelli e l'origine delle coordinate. Se ci sono fotoinserimenti servono anche le foto con i loro file.
 
-Il modo più semplice è un **pacchetto `.ciclozip`**, un unico file con tutto il progetto:
+Il modo più semplice è un **pacchetto `.ciclozip`**, un unico file con tutto il progetto (i pacchetti creati con le versioni precedenti, con l'estensione `.cicloz`, si aprono ancora):
 
 1. *File → Condividi progetto (.ciclozip)…*: la finestra mostra che cosa entra nel pacchetto e quanto pesa. Il
    progetto e il GeoPackage ci sono sempre, intero e senza ritagli. Si possono togliere i **fotoinserimenti** o
    solo le **foto senza auto**, che sono le più pesanti e si possono ricalcolare con «Rimuovi auto».
 2. Il file `.ciclozip` si manda come un qualsiasi allegato: per email, con un servizio di trasferimento file, su una
    chiavetta.
-3. Chi lo riceve lo apre con *File → Apri progetto…* oppure con un **doppio clic** sul file. Il programma chiede
-   **dove metterlo**, crea lì una cartella con il nome del progetto, ci estrae tutto e apre il progetto. Se la
-   cartella esiste già ne crea una nuova (*nome (2)*), senza sovrascrivere niente. Da quel momento è un progetto
+3. Chi lo riceve lo apre con *File → Apri progetto…* oppure con un **doppio clic** sul file. Il programma crea
+   accanto al pacchetto una cartella con il nome del progetto, ci estrae tutto e apre il progetto (se lì non si può
+   scrivere, la cartella va in `Documenti\CicloCAD`). Se la cartella esiste già ne crea una nuova (*nome (2)*), senza sovrascrivere niente. Da quel momento è un progetto
    normale e si salva nella sua cartella. Per rimandarlo indietro si crea un nuovo `.ciclozip`.
 
 Dentro, il `.ciclozip` è un normale archivio **zip**:
@@ -140,19 +140,19 @@ foto/                     le foto dei fotoinserimenti con i loro file
 info.json                 l'etichetta del pacchetto
 ```
 
-`info.json` dice che il file è un pacchetto CicloDraft e di quale versione del formato. Contiene anche il nome del
+`info.json` dice che il file è un pacchetto CicloCAD e di quale versione del formato. Contiene anche il nome del
 progetto, la data, il sistema di riferimento, il numero di elementi e di fotoinserimenti e l'elenco dei file. Se un
 giorno il formato cambierà, una versione vecchia del programma potrà avvisare che serve aggiornarlo.
 Le foto con lo stesso nome che vengono da cartelle diverse vengono rinominate (*foto (2)*), con i loro file.
 
 Altre cose da sapere:
 
-- Il doppio clic su `.ciclozip` e `.ciclo` funziona dopo aver avviato CicloDraft almeno una volta. Su Windows
+- Il doppio clic su `.ciclozip` e `.ciclo` funziona dopo aver avviato CicloCAD almeno una volta. Su Windows
   l'associazione punta all'ultimo eseguibile avviato. Sul Mac la dichiara l'app stessa.
 - Senza pacchetto si può anche copiare a mano il `.ciclo` e il `.gpkg` **nella stessa cartella**. Il GeoPackage si
   cerca prima nel percorso salvato, poi nella cartella del progetto con lo stesso nome; se non lo trova, il programma
   chiede dov'è. Le foto si cercano allo stesso modo. Si può passare da Windows a Mac e viceversa.
-- Le **esportazioni** (DXF, CSV, GLB, PDF) servono per altri programmi e non si riaprono in CicloDraft.
+- Le **esportazioni** (DXF, CSV, GLB, PDF) servono per altri programmi e non si riaprono in CicloCAD.
 - Si può indicare un **GeoPackage diverso**, per esempio un ritaglio più ampio o una versione aggiornata della
   cartografia, purché sia **nello stesso sistema di riferimento**. I ruoli si ritrovano dai nomi dei livelli.
 - Il GeoPackage non viene mai modificato: più progetti possono usare lo stesso file.
