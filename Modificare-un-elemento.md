@@ -1,7 +1,7 @@
 ![Elemento selezionato](https://raw.githubusercontent.com/bugeo/ciclocad/main/docs/img/selezione.webp)
 
 Clicca l'elemento sulla mappa o nell'elenco a sinistra. Si apre il riquadro dell'elemento: il titolo dice come è
-disegnato (*Poligono*, oppure *Tracciato › Bordo*, *› Interasse*, *› Riempimento*); sotto al nome c'è la tendina del
+disegnato (*Poligono*, oppure *Tracciato › Interasse*, *› Due bordi*); sotto al nome c'è la tendina del
 **tipo** (con il colore di ogni tipo), poi quattro schede: **Disegna** (larghezza, linea, elementi affiancati, elimina), **Opzioni** (le
 caratteristiche proprie del tipo: strisce di mezzeria per carreggiate e corsie, linee degli stalli per i
 parcheggi, altezza per marciapiedi e aiuole), **Variatori (n)** (i variatori di sezione, con il loro
@@ -30,7 +30,7 @@ numero) e **Info** (estensione, superficie e larghezze).
   destra (le corsie a destra della linea vanno avanti, quelle a sinistra indietro).
 - **Opzioni → Mista / Separata** (ciclopedonale): percorso misto, oppure separato da una striscia bianca
   continua a metà (sulla mappa, nel 3D, nel fotoinserimento e nel DXF).
-- **Opzioni → Tieni gli alberi dei livelli di base** (aiuola; attiva se non la cambi): gli alberi del GeoPackage che cadono
+- **Opzioni → Tieni gli alberi dei livelli** (aiuola; attiva se non la cambi): gli alberi del GeoPackage che cadono
   dentro l'aiuola restano, sulla mappa, nel 3D (alla quota dell'aiuola), nei fotoinserimenti e nella VR. Spenta, l'aiuola li
   toglie come fanno gli altri elementi del progetto (che sostituiscono ciò che c'è sotto).
 - **Opzioni → Altezza** (marciapiede, aiuola e ciclopedonale): quota del piano sopra la strada, 0,15 m se non indicata.
@@ -39,14 +39,17 @@ numero) e **Info** (estensione, superficie e larghezze).
 - **Variatori di sezione** (elementi tracciati: carreggiata, ciclabile, corsia, marciapiede…): per far
   cambiare la larghezza in un tratto. *Aggiungi variatore di sezione*, poi clic sull'elemento dove inizia
   il cambio e dove finisce: tra i due punti la larghezza varia gradualmente e oltre la fine resta quella
-  nuova. Nell'elenco ogni variatore mostra la larghezza prima e dopo (es. «V1 6,00 → 7,00 m»): **+** e **−**
+  nuova. Nei tracciati su interasse all'inizio e alla fine del variatore si crea una **vertebra**: il lato agganciato a un
+  altro elemento (o a una linea della mappa) resta sul suo bordo e si sposta solo l'altro lato. Le due vertebre si spostano
+  con i pallini del variatore e se ne vanno quando lo elimini; i variatori dei progetti fatti prima le ricevono all'apertura. Nell'elenco ogni variatore mostra la larghezza prima e dopo (es. «V1 6,00 → 7,00 m»): **+** e **−**
   allargano o restringono il tratto in uscita di 10 cm alla volta (non sotto 10 cm), il cestino lo
   elimina. Negli elementi con le strisce (carreggiata, corsie…) sotto c'è **Linee di mezzeria da qui** con **−** e
   **+**: da quel variatore in avanti ci sono una linea in più o in meno. Nel tratto del variatore le linee che restano si
   spostano per gradi; quelle in più cominciano alla fine del tratto, quelle in meno finiscono al suo inizio.
   Per spostare l'inizio o la fine, trascina sulla mappa i pallini sul variatore (bianco = inizio,
   arancione = fine). Più variatori si sommano: per esempio un allargamento a metà via e poi un restringimento più
-  avanti. Sulla mappa il tratto di passaggio è evidenziato in arancione. La fine può stare anche prima
+  avanti. Sulla mappa il tratto di passaggio è evidenziato in arancione; in navigazione (nessun comando in corso) si vedono i
+  tratti con un variatore di tutti i tracciati, senza scritte né maniglie. La fine può stare anche prima
   dell'inizio: in quel caso il cambio vale verso l'inizio della linea.
 - **Spezzare il bordo esterno**: doppio clic sul bordo esterno (linea blu) in un punto. Compare un
   quadratino: trascinalo per cambiare la larghezza in quel punto (la larghezza varia linearmente tra
@@ -67,12 +70,13 @@ numero) e **Info** (estensione, superficie e larghezze).
     sinistro, bordo destro), cerchiati in arancione, con la scritta «Clicca uno di questi 3 nodi per proseguire.» e il
     puntatore a mano: un clic su uno di loro e si prosegue da lì; un clic altrove torna alla modifica della linea. Per
     una linea non a interasse si prosegue subito da quel capo.
-  - dopo il clic sul nodo da cui proseguire, ogni clic sulla mappa aggiunge un punto: partendo dall'interasse si
-    disegna l'interasse; partendo da un nodo di bordo si disegna quel bordo (l'interasse si mette a metà larghezza e
+  - dopo il clic sul nodo da cui proseguire si è in *creazione tracciato*, come quando si disegna un tracciato nuovo:
+    ogni clic sulla mappa aggiunge un punto; partendo
+    dall'interasse si disegna l'interasse, partendo da un nodo di bordo quel bordo (l'interasse si mette a metà larghezza e
     ogni nuova vertebra è agganciata col nodo di quel bordo, all'elemento sotto o fermo sulla mappa). Doppio clic
-    (sull'ultimo punto) o Esc smettono di aggiungere;
-  - un **clic fuori** dalla linea e dall'elemento (senza trascinare), Invio o ✕ chiudono la modifica e si torna
-    all'elemento (non c'è più il pulsante *Salva*: le modifiche valgono subito). I punti verdi sono agganciati a un altro elemento.
+    (sull'ultimo punto), Esc, **Fine tracciato** o un clic su un nodo del tracciato tornano a *modifica linea*;
+  - il pulsante verde **Fine modifica** in fondo al riquadro (o Invio, o ✕) chiude la modifica e si torna all'elemento
+    (le modifiche valgono subito); un clic fuori dalla linea non fa nulla (trascinando si sposta la mappa). I punti verdi sono agganciati a un altro elemento.
   Si usa dall'elemento selezionato e anche in «Aggiungi elemento», dopo aver disegnato la linea e prima
   di premere «Prosegui».
 - **Aggiungi a sinistra / Aggiungi a destra** (in fondo al riquadro, per gli elementi tracciati):
@@ -85,7 +89,7 @@ numero) e **Info** (estensione, superficie e larghezze).
 - **Tratto**: *Da/A* sulla linea di aggancio (solo per gli elementi riempiti tra due elementi e per
   i progetti precedenti).
 - *Inverti lato* (solo per gli elementi disegnati dal bordo).
-- **Inverti inizio e fine** (tutti gli elementi tracciati: bordo, interasse e riempimento): scambia l'inizio e la fine
+- **Inverti inizio e fine** (tutti gli elementi tracciati): scambia l'inizio e la fine
   della linea. L'elemento resta dov'è; cambiano il verso (le etichette «inizio» e «fine», destra e sinistra per
   *Aggiungi a sinistra / a destra*) e quello del senso unico. Larghezze, variatori di sezione ed elementi agganciati
   seguono. Se la linea è stata disegnata per l'elemento si inverte la linea stessa; se è condivisa con altri elementi
@@ -100,6 +104,11 @@ numero) e **Info** (estensione, superficie e larghezze).
   tracciato) o *Modifica poligono* (per un poligono).
 - **Poligono**: il contorno è chiuso, quindi non ha inizio né fine (niente etichette «inizio»/«fine» né
   pulsanti *Prosegui*).
+- **Calamita nei poligoni**: in *Modifica poligono*, se due punti consecutivi del contorno (anche l'ultimo e il primo) sono
+  agganciati allo stesso bordo di un elemento, a metà del lato c'è la calamita: un clic e il lato **segue il contorno
+  dell'elemento** (spigoli compresi) anche quando quello cambia; la calamita barrata lo riporta dritto. Si aggancia ai bordi
+  degli elementi disegnati come tracciato e, come nei tracciati, alle **linee della mappa** (muri, marciapiedi, recinzioni,
+  livelli di sfondo): con *Segui il contorno* acceso, due clic sulla stessa linea fanno seguire il lato senza aggiungere punti.
 - **Punti curvi** (tracciati e poligoni): in modifica, **doppio clic su un punto** lo rende **curvo** (curva di Bézier): compaiono due
   maniglie da trascinare per cambiare la curva (sono simmetriche); i punti curvi sono tondi, gli spigoli
   quadrati. I lati del punto curvo non seguono più muri o elementi; gli altri lati restano come sono.
@@ -122,7 +131,7 @@ numero) e **Info** (estensione, superficie e larghezze).
   subito). Un **tracciato resta un
   tracciato**: i due pezzi usano i due tratti della linea, con larghezze e variatori al loro posto. Gli elementi disegnati
   lungo il suo bordo (per esempio una pista lungo il marciapiede) passano al pezzo su cui stanno, o seguono tutti e due se
-  li attraversano. Un **poligono** diventa due poligoni. Un riempimento diventa prima un poligono, poi si taglia. Se la
+  li attraversano. Un **poligono** diventa due poligoni. Se la
   linea non attraversa l'elemento, la barra in basso lo dice e si rifanno i due punti. Esc, o di nuovo il pulsante,
   annulla; Ctrl+Z annulla il taglio. Alberi, rotatorie e intersezioni non si tagliano.
 - *Elimina elemento* (o tasto Canc): con l'elemento se ne va anche la sua linea. Un elemento usato

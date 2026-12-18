@@ -46,8 +46,10 @@ Su GitHub la compilazione è automatica (`.github/workflows/compila.yml`):
   Se il file è in gradi (EPSG:4326) viene proiettato in metri locali e il DXF non è georiferito.
 - Ritaglio da riga di comando (prova): `CicloCAD --clip-test uscita.gpkg dbgt.gpkg zona.shp`
   (usa l'estensione dello shapefile come area).
-- Prova automatica senza interfaccia:
-  `CicloCAD --selftest samples/esempio_via.gpkg cartella_output` (crea un DXF, un CSV e un progetto).
+- Prove automatiche senza interfaccia: `CicloCAD --selftest [risultati.txt]` disegna tracciati (un bordo con le tre
+  frecce, interasse con vertebre e curve, calamita, affiancati, due bordi), poligoni (chiusura, unione, calamita), salva e
+  riapre, taglia ed esporta il DXF, e scrive una riga di misure per passo. Confrontando il file prima e dopo una modifica
+  al codice si vede subito se qualcosa è cambiato.
 - Versione per Mac da sorgente: `dotnet publish -c Release -r osx-arm64 --self-contained true -o pub`
   (oppure `osx-x64`), poi `python3 packaging/make_mac_app.py pub CicloCAD-mac.zip` crea l'app.
 - `samples/make_sample_gpkg.py` e `samples/make_sample_curve.py` rigenerano i GeoPackage di esempio
@@ -87,7 +89,8 @@ Nel repository il codice sta nella cartella `src` e il sito web nella cartella `
 | `IO/SourceData.cs`, `IO/ShpReader.cs` | lettura di file grandi (indice spaziale del GeoPackage) e shapefile |
 | `IO/GpkgClipper.cs` | ritaglio e scrittura del GeoPackage ridotto |
 | `IO/ProjectPackage.cs`, `SharePackageWindow.axaml`, `FileAssociations.cs` | pacchetto `.ciclozip` (creazione ed estrazione), finestra «Condividi progetto», doppio clic sui file su Windows |
-| `ClipWindow.axaml`, `Controls/ClipCanvas.cs` | finestra *Ritaglia dati* |
+| `ClipView.axaml`, `Controls/ClipCanvas.cs`, `IO/DbgtNames.cs` | ritaglio, dentro la finestra principale (nomi leggibili delle classi DBGT) |
+| `MainWindowComuni.cs`, `IO/ComuniCatalog.cs` | nuovo progetto: scelta del comune, file pronti da scaricare (`comuni.csv` di *ciclocad-dati*) |
 | `IO/Export3D.cs`, `IO/Textures.cs`, `Export3DWindow.axaml` | esportazione 3D in glTF/GLB, texture generate, finestra |
 | `IO/PhotoMatch.cs`, `IO/PhotoRender.cs`, `PhotoView.axaml`, `Controls/PhotoCanvas.cs`, `Controls/PickMapCanvas.cs` | fotoinserimento: calcolo della fotocamera, disegno sulla foto, finestra |
 | `IO/CarRemoval.cs` | rimozione delle auto: rilevamento (YOLOX), sagome (SAM), appoggio a terra e confronto con il progetto, ricostruzione (LaMa) con ONNX Runtime |

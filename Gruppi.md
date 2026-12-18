@@ -7,6 +7,9 @@ strada, e a tenerne **più versioni** nello stesso progetto, da accendere e speg
   toglie dalla scelta). In alto, al posto di *Aggiungi elemento* e *Crea elemento*, compaiono:
   - **Crea gruppo**: un nuovo gruppo con gli elementi scelti (il nome si può scrivere subito);
   - **Aggiungi a gruppo ▾**: l'elenco dei gruppi, ciascuno con il suo colore; gli elementi scelti vanno in quello.
+  - **Unisci** (solo se gli elementi scelti sono tutti poligoni e si toccano, anche con fessure fino a 5 cm): diventano
+    un unico poligono. Tipo, nome, gruppo e opzioni sono quelli del primo scelto; gli altri elementi spariscono. Se
+    insieme racchiudono un vuoto il pulsante non compare. Ctrl+Z annulla.
   Un clic semplice o Esc annullano la scelta.
 - Ogni scheda della colonna di sinistra (Gruppi, Foto ins., Sezioni, Elementi) ha un riquadro **Cerca…**
   a sinistra di *+ Nuovo*: filtra l'elenco per nome (per gli elementi anche per tipo).

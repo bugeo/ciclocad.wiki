@@ -4,7 +4,7 @@ CicloCAD lavora meglio con il **database topografico** (DBT, DBGT, DBTR, BDTRE�
 numerica** (CTRN) del tuo comune: edifici, marciapiedi, strade e alberi rilevati in scala 1:1.000–1:5.000. Quasi tutte
 le Regioni li danno gratis, di solito con licenza CC BY (va citata la fonte nelle tavole).
 
-**Come aprirli in CicloCAD.** Scarica il file e trascinalo sulla finestra, oppure *Apri dati…*. Si aprono così come
+**Come aprirli in CicloCAD.** Scarica il file e trascinalo sulla finestra, oppure *Crea nuovo progetto* → scegli il comune → *Preferisci usare un tuo file? Caricalo*. Si aprono così come
 arrivano: `.zip` (anche uno dentro l'altro), cartelle, GeoPackage, shapefile, DXF, GeoJSON, KML/KMZ, GML. Se il file è
 grande, CicloCAD propone di ritagliare solo la zona del progetto.
 - **DWG**: aprilo nel programma CAD e salvalo come DXF.

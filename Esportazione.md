@@ -15,7 +15,7 @@
     sulla foto ci sono gli elementi del gruppo insieme a quelli senza gruppo, la base comune del progetto (foto senza auto
     e deformazione comprese, se ci sono).
 - **Esporta CSV…**: misure di tutti gli elementi, apribile in Excel.
-- **Salva progetto…** (`.ciclo`): bordi, elementi e ruoli dei livelli; si riapre con *Apri progetto…*
+- **Salva progetto…** (`.ciclo`): bordi, elementi e ruoli dei livelli; si riapre con *Apri progetto…* (entrambi propongono la cartella *Documenti\CicloCAD\Progetti*)
   (il GeoPackage viene cercato nel percorso originale o nella cartella del progetto).
 
 ## Esportazione 3D (glTF / GLB)

@@ -103,7 +103,7 @@ Nel fotoinserimento:
    *Maschere*) elimina quella scelta, *Elimina tutte* le toglie. Valgono anche con la deformazione e nell'immagine
    esportata, e si salvano nel file del fotoinserimento.
    **Alberi del progetto** (casella nel riquadro *Resa del progetto*, accesa se non la spegni): gli alberi e i filari
-   disegnati nel progetto, con chioma e altezza scelte; quelli dei livelli di base sono già nella foto e non si ridisegnano.
+   disegnati nel progetto, con chioma e altezza scelte; quelli dei livelli sono già nella foto e non si ridisegnano.
    **Persone e veicoli** (casella nel riquadro *Resa del progetto*): mette sulla foto gli utenti della strada del progetto,
    come nella vista 3D (auto, moto e camion sulle corsie, ciclisti sulle piste, pedoni sui marciapiedi, auto in sosta),
    in prospettiva e coperti dagli edifici e dalle maschere.

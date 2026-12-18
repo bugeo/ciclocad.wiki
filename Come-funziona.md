@@ -5,7 +5,7 @@ o si condivide un progetto.
 
 1. **Dati di partenza** – un GeoPackage (`.gpkg`) con almeno gli edifici della zona. Il DBGT comunale, la carta
    tecnica regionale o un export da QGIS vanno bene. Se il file è grande (oltre 25 MB) si passa da
-   *File → Ritaglia dati…*, che ne estrae solo l'area e i livelli che servono in un GeoPackage nuovo e leggero.
+   il ritaglio (si apre da solo dopo *Crea nuovo progetto*, scelto il comune e il file), che ne estrae solo l'area e i livelli che servono in un GeoPackage nuovo e leggero.
 2. **Livelli** – a ogni livello si dà un ruolo: *Muri abitazioni* (per agganciarsi alle facciate), *Marciapiedi*,
    *Sfondo*, *Edifici 3D* (volumi con l'altezza) o *Nascosto*. Il programma li propone dal nome.
 3. **Disegno** – si aggiungono gli elementi (marciapiedi, piste ciclabili, carreggiate, corsie, parcheggi, aiuole…)
@@ -26,7 +26,7 @@ Ogni passo è spiegato nelle pagine [[Flusso di lavoro|Flusso-di-lavoro]], [[Gru
 
 - **È il formato standard dei dati geografici vettoriali** (standard OGC). QGIS, ArcGIS, GDAL, AutoCAD Map
   e i portali cartografici delle regioni lo leggono e lo scrivono. Molti comuni e regioni distribuiscono già il
-  DBGT in GeoPackage, oppure in shapefile, che *Ritaglia dati* converte.
+  DBGT in GeoPackage, oppure in shapefile, che il ritaglio converte.
 - **Un solo file** contiene tutti i livelli (edifici, marciapiedi, assi stradali, alberi…) con i loro attributi
   e il sistema di riferimento. Non ci sono file accessori da tenere insieme, come per lo shapefile
   (`.shp`, `.dbf`, `.shx`, `.prj`).
@@ -96,7 +96,7 @@ centinaio di KB).
 | `Origin` | origine locale (Est, Nord) |
 | `LayerRoles`, `HiddenLayers` | ruolo di ogni livello (per nome) e livelli nascosti |
 | `Edges` | le linee disegnate (bordi, interassi, contorni dei poligoni), in coordinate assolute; per ogni punto anche l'aggancio a un altro elemento (`El`, `S`) e l'eventuale curva di Bézier (`Curve`, `Hx`, `Hy`) |
-| `Elements` | gli elementi: nome, tipo, modalità (`Offset` = tracciato, `Fill` = riempimento, `Polygon` = poligono), linea di riferimento, tratto (`Start`/`End`), lato, larghezza, profilo delle larghezze, variatori di sezione, strisce, stalli, altezza, gruppo |
+| `Elements` | gli elementi: nome, tipo, modalità (`Offset` = tracciato, `Fill` = due bordi, `Polygon` = poligono), linea di riferimento, tratto (`Start`/`End`), lato, larghezza, profilo delle larghezze, variatori di sezione, strisce, stalli, altezza, gruppo |
 | `Groups` | gruppi: nome, colore, visibilità |
 | `Sections` | sezioni stradali: punti A e B, verso |
 | `Photos` | fotoinserimenti: percorso della foto, anche relativo alla cartella del progetto |
@@ -118,7 +118,7 @@ Per riaprire un progetto su un altro computer servono **sia il `.ciclo` sia il `
 disegno, il GeoPackage la cartografia su cui è disegnato. Senza il GeoPackage mancherebbero gli edifici, i ruoli
 dei livelli e l'origine delle coordinate. Se ci sono fotoinserimenti servono anche le foto con i loro file.
 
-Il modo più semplice è un **pacchetto `.ciclozip`**, un unico file con tutto il progetto (i pacchetti creati con le versioni precedenti, con l'estensione `.cicloz`, si aprono ancora):
+Il modo più semplice è un **pacchetto `.ciclozip`**, un unico file con tutto il progetto:
 
 1. *File → Condividi progetto (.ciclozip)…*: la finestra mostra che cosa entra nel pacchetto e quanto pesa. Il
    progetto e il GeoPackage ci sono sempre, intero e senza ritagli. Si possono togliere i **fotoinserimenti** o
@@ -170,6 +170,7 @@ fotoinserimento hanno il loro *Reset*.
 
 ## Salvataggio e chiusura
 
-*Salva* (Ctrl+S) scrive nel file `.ciclo` aperto o salvato per ultimo; la prima volta chiede dove salvarlo.
+*Salva* (Ctrl+S) scrive nel file `.ciclo` aperto o salvato per ultimo; la prima volta chiede dove salvarlo,
+proponendo la cartella *Documenti\CicloCAD\Progetti* (la stessa da cui parte *Apri progetto*).
 *Salva con nome…* lo salva in un altro file. Se chiudi la finestra con modifiche non salvate, il programma
 lo segnala e propone **Salva**, **Non salvare** o **Annulla** (resta nel programma).

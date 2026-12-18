@@ -23,17 +23,35 @@ nascosti. Come per i gruppi nascosti, gli elementi filtrati non entrano nemmeno 
 Etichette e fotoinserimenti si accendono anche dal menu *Visualizza*. Quando si apre una sezione i pulsanti salgono sopra
 il suo riquadro.
 
-**Rotazione**: in basso a destra sulla mappa, accanto ad *Adatta vista*, i pulsanti **⟲ +5°** (antiorario) e **⟳ −5°** (orario) ruotano
-il disegno sullo schermo, per esempio per avere la via in orizzontale. Quando il disegno è ruotato compare
+**Rotazione**: in basso a destra sulla mappa, accanto ad *Adatta vista*, il pulsante **Ruota** fa comparire al centro della
+mappa un perno fisso e un'asticella con la pallina **N** (il nord del disegno): trascinando la pallina il disegno gira
+attorno al centro, per esempio per avere la via in orizzontale (vicino al nord in alto si aggancia lì). Accanto al perno si
+legge l'angolo; un altro clic su *Ruota*, o Esc, toglie l'asticella. Quando il disegno è ruotato compare
 un terzo pulsante con l'angolo (es. «+30° · N ↑»): premilo per tornare con il nord in alto. La rotazione
 cambia solo la vista (coordinate, DXF, 3D ed esportazioni non cambiano) e si salva nel progetto.
+
+**Mappe di sfondo (OSM e ortofoto)**: in basso a destra, accanto a **3D**, due pulsanti mettono una mappa da internet
+sotto il disegno (edifici e marciapiedi esistenti diventano semitrasparenti per lasciarla vedere). Gli stessi pulsanti ci
+sono anche nella **vista 3D**, dove la mappa è stesa a terra sotto edifici ed elementi (più definita vicino al punto guardato):
+- **OSM** accende e spegne la mappa OpenStreetMap;
+- il pulsante con il **satellite** apre il riquadro **Ortofoto**: ogni servizio ha un occhio per accenderlo o spegnerlo
+  (in alto quelli della zona del progetto, sotto le altre regioni). Ci sono le ortofoto AGEA della Lombardia (2021, 2018-2019,
+  2015, 2012), quelle nazionali AGEA 2012 e i servizi di Piemonte, Emilia-Romagna, Toscana e Alto Adige. Se un servizio ha
+  più livelli (anni diversi) compare un menu per sceglierlo. **Opacità** rende le foto più o meno trasparenti;
+  in **Aggiungi un servizio WMS** si incolla il link di qualsiasi servizio WMS (anche quello «GetCapabilities»): resta
+  nell'elenco, sotto *Link aggiunti*, e si toglie con ✕.
+
+Le immagini arrivano a pezzi mentre ti sposti e restano qualche giorno in una cartella del PC, così tornando sulla stessa
+zona compaiono subito. Servono internet e un servizio che risponda: se non risponde, nel riquadro compare il motivo.
+Le foto sono **solo mostrate** sulla mappa (le licenze delle ortofoto AGEA non ne permettono la copia): non finiscono in PDF,
+DXF, 3D o pacchetti. In basso a sinistra compare sempre la fonte. Le scelte restano tra un avvio e l'altro.
 
 **Vista 3D**: il pulsante **3D** in basso a destra, accanto ad *Adatta vista*, mostra la mappa in tre dimensioni: edifici
 con le altezze dei dati e le facciate (finestre, persiane, vetrine e portoni, le stesse dell'esportazione 3D), elementi del progetto
 rialzati con i cordoli, segnaletica e alberi. Si guarda e basta: per disegnare e modificare si torna al 2D (pulsante **2D**, oppure *Aggiungi elemento*).
 - **trascina** con il tasto sinistro per ruotare attorno al centro e inclinare la vista;
 - **trascina** con il tasto destro o centrale per spostarti; **rotella** per avvicinarti o allontanarti;
-- *Adatta vista* inquadra il progetto, **⟲ +5°** e **⟳ −5°** ruotano la vista.
+- *Adatta vista* inquadra il progetto.
 
 **Immagine fotorealistica**: in alto, con la vista 3D aperta, il pulsante **Immagine fotorealistica** calcola un'immagine
 dell'inquadratura di quel momento (stessi edifici nascosti, facciate e persone e veicoli come sono accesi) con un motore a
