@@ -1,14 +1,18 @@
 ![Elemento selezionato](https://raw.githubusercontent.com/bugeo/ciclocad/main/docs/img/selezione.webp)
 
-Clicca l'elemento sulla mappa o nell'elenco a sinistra. Si apre il riquadro dell'elemento: il titolo dice come è
-disegnato (*Poligono*, oppure *Tracciato › Interasse*, *› Due bordi*); sotto al nome c'è la tendina del
+Clicca l'elemento sulla mappa o nell'elenco a sinistra. Si apre il riquadro dell'elemento: in alto il nome (e ✕ per chiudere),
+sotto il pulsante del
 **tipo** (con il colore di ogni tipo), poi quattro schede: **Disegna** (larghezza, linea, elementi affiancati, elimina), **Opzioni** (le
 caratteristiche proprie del tipo: strisce di mezzeria per carreggiate e corsie, linee degli stalli per i
 parcheggi, altezza per marciapiedi e aiuole), **Variatori (n)** (i variatori di sezione, con il loro
 numero) e **Info** (estensione, superficie e larghezze).
 
-- **Tipo**: la tendina subito sotto al nome cambia il tipo dell'elemento (es. da marciapiede a pista
-  ciclabile): forma e larghezza restano, cambiano colore, layer DXF, materiali 3D e segnaletica. Se il
+- **Tipo**: il pulsante subito sotto al nome (colore e nome del tipo) apre al centro la scelta del tipo, con i
+  gruppi di *+ Elemento* (Stradale, Mobilità debole, Sosta, Verde, Segnaletica); il tipo attuale è evidenziato, ✕, Esc o un
+  clic fuori chiudono senza cambiare. Ci sono solo i tipi possibili: un albero diventa solo arbusto e viceversa, un
+  tracciato o un poligono non diventa albero, arbusto, rotatoria o intersezione, e il filare di alberi si sceglie solo da
+  un tracciato; rotatorie e intersezioni non cambiano tipo. Cambiando tipo (es. da marciapiede a pista
+  ciclabile) forma e larghezza restano, cambiano colore, layer DXF, materiali 3D e segnaletica. Se il
   nome era quello automatico («Marciapiede 2») diventa quello del nuovo tipo.
 - **Opzioni → Strisce di mezzeria** (carreggiata, corsia, pista e corsia ciclabile): numero di
   strisce e tipo (*tratteggiate*, *continue*, *doppie continue*). Le strisce dividono l'elemento in
@@ -54,9 +58,6 @@ numero) e **Info** (estensione, superficie e larghezze).
 - **Spezzare il bordo esterno**: doppio clic sul bordo esterno (linea blu) in un punto. Compare un
   quadratino: trascinalo per cambiare la larghezza in quel punto (la larghezza varia linearmente tra
   i punti). Ctrl+clic su un quadratino per toglierlo.
-- **Ignora irregolarità (m)**: i gradini delle facciate più piccoli di questo valore
-  non vengono riportati sul bordo esterno, che resta regolare (predefinito 0: il bordo segue esattamente la
-  linea; si alza a mano, per esempio a 1,00 m lungo facciate molto frastagliate). Il lato verso il muro segue sempre la facciata reale.
 - **Modifica la linea**: mostra i punti chiave della linea (quelli cliccati durante il disegno;
   i vertici aggiunti da *Segui il contorno* lungo i muri non sono punti chiave e si ricalcolano). Nel riquadro, in alto,
   le caselle *Aggancia* e *Segui il contorno*; sotto la spiegazione dei comandi e, in fondo, il numero dei punti chiave
@@ -77,13 +78,18 @@ numero) e **Info** (estensione, superficie e larghezze).
     (sull'ultimo punto), Esc, **Fine tracciato** o un clic su un nodo del tracciato tornano a *modifica linea*;
   - il pulsante verde **Fine modifica** in fondo al riquadro (o Invio, o ✕) chiude la modifica e si torna all'elemento
     (le modifiche valgono subito); un clic fuori dalla linea non fa nulla (trascinando si sposta la mappa). I punti verdi sono agganciati a un altro elemento.
-  Si usa dall'elemento selezionato e anche in «Aggiungi elemento», dopo aver disegnato la linea e prima
+  Si usa dall'elemento selezionato e anche in «+ Elemento», dopo aver disegnato la linea e prima
   di premere «Prosegui».
-- **Aggiungi a sinistra / Aggiungi a destra** (in fondo al riquadro, per gli elementi tracciati):
-  crea subito un nuovo elemento accanto a quello selezionato, lungo quanto lui, appoggiato al suo
-  contorno da quel lato (dello stesso tipo, con la larghezza predefinita). Destra e sinistra sono
+- **Disegnato come** (scheda *Disegna*, sotto al *Gruppo*): come è disegnato l'elemento (*Poligono*, oppure *Tracciato ›
+  Interasse*, *› Due bordi*); sotto ci sono i pulsanti *Trasforma in*.
+- **Aggiungere un elemento a lato**: i due **pulsanti tondi verdi «+»** che sulla mappa stanno ai lati del tracciato
+  selezionato, a metà della sua lunghezza:
+  apre prima la scelta del **tipo** del nuovo elemento (gli stessi gruppi di *+ Elemento*, solo gli elementi che si
+  sviluppano lungo una linea); scelto il tipo, crea un nuovo elemento accanto a quello selezionato, lungo quanto lui,
+  appoggiato al suo contorno da quel lato, con la **larghezza predefinita di quel tipo** (es. 2,50 m per una pista
+  ciclabile bidirezionale). ✕ o Esc annullano. Destra e sinistra sono
   riferite al verso della linea: con l'elemento selezionato la mappa mostra le frecce, «inizio» e
-  «fine» e le scritte «sinistra» e «destra». Il nuovo elemento viene selezionato: cambiane tipo,
+  «fine» e i due pulsanti «+» sui lati. Il nuovo elemento viene selezionato: cambiane
   larghezza, strisce o linea come per qualsiasi elemento. Resta agganciato: se l'elemento di partenza
   si allarga o cambia linea, lo segue. Se da quel lato c'era già un altro elemento, un avviso lo dice.
 - **Tratto**: *Da/A* sulla linea di aggancio (solo per gli elementi riempiti tra due elementi e per
@@ -91,7 +97,7 @@ numero) e **Info** (estensione, superficie e larghezze).
 - *Inverti lato* (solo per gli elementi disegnati dal bordo).
 - **Inverti inizio e fine** (tutti gli elementi tracciati): scambia l'inizio e la fine
   della linea. L'elemento resta dov'è; cambiano il verso (le etichette «inizio» e «fine», destra e sinistra per
-  *Aggiungi a sinistra / a destra*) e quello del senso unico. Larghezze, variatori di sezione ed elementi agganciati
+  i «+» a lato del tracciato) e quello del senso unico. Larghezze, variatori di sezione ed elementi agganciati
   seguono. Se la linea è stata disegnata per l'elemento si inverte la linea stessa; se è condivisa con altri elementi
   (o l'elemento è riempito tra due bordi), l'elemento la percorre al contrario.
 - **Poligono** (in *Trasforma in*, in fondo alla scheda *Disegna*; elementi tracciati): l'elemento diventa un poligono con il contorno che ha in
@@ -116,15 +122,17 @@ numero) e **Info** (estensione, superficie e larghezze).
   per superficie, DXF, 3D e sezioni.
 - **Crea elementi da aree ed elementi**: **doppio clic** su una parte vuota della mappa per sceglierla: un'area
   dove non c'è nessun elemento (il più piccolo poligono dei livelli visibili, esclusi gli edifici; altrimenti
-  lo spazio libero tra edifici ed elementi disegnati). Poi **Ctrl+clic** o Maiusc+clic su altre **aree della mappa**
+  l'area chiusa dalle linee visibili della mappa, dagli edifici e dagli elementi disegnati, entro 120 m; se le
+  linee lì non chiudono un'area non si sceglie niente e un messaggio lo dice). Poi **Ctrl+clic** o Maiusc+clic su altre **aree della mappa**
   (⌘+clic sul Mac); Maiusc/Ctrl+clic su un elemento disegnato invece lo sceglie per i *gruppi* per aggiungere altre parti, **anche lontane**; un altro
   Ctrl+clic la toglie. Le aree scelte sono in verde, gli elementi scelti in blu, i contorni uniti in verde
-  scuro. In alto compare il pulsante verde **Crea elemento**: si sceglie solo il **tipo** dall'elenco. Le
+  scuro. In alto compare il pulsante verde **Crea elemento**: si apre al centro la scelta del **tipo**, la stessa di *+ Elemento* con i gruppi (solo i tipi
+  che possono essere un poligono). Le
   parti che si toccano (fessure fino a 5 cm comprese) si uniscono e **ogni gruppo diventa un elemento
   poligono** di quel tipo; gli elementi disegnati che facevano parte della scelta vengono sostituiti dai nuovi.
   Un gruppo che racchiude un vuoto non si può creare (il pulsante resta spento e la barra in basso dice
   perché). Un clic semplice o Esc annullano la scelta; Ctrl+Z annulla la creazione.
-- **Taglia** (cutter): con un elemento selezionato compare in alto sulla mappa, accanto a *+ Aggiungi*, il pulsante con
+- **Taglia** (cutter): con un elemento selezionato compare in alto sulla mappa, accanto a *+ Elemento*, il pulsante con
   l'icona del cutter. Premuto (lo stato diventa *taglio elemento*), si fa clic su due punti, da una parte all'altra
   dell'elemento; si vede la linea di taglio rossa. Al secondo clic l'elemento è **diviso in due**: il pezzo dove comincia
   la sua linea tiene il nome, l'altro diventa un elemento nuovo dello stesso tipo, gruppo e opzioni, e resta selezionato (si può tagliare di nuovo

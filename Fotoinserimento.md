@@ -3,7 +3,7 @@
 Il fotoinserimento disegna il progetto in prospettiva su una foto reale della via.
 
 **Riquadro Fotoinserimenti** (a sinistra, sotto *Elementi*):
-- **+ Nuovo**: scegli la foto; subito una finestra chiede da che altezza è stata scattata (*a piedi* 1,7 m, *da Street
+- **+ Nuovo** (o **+ Fotoinserimento**, in alto sulla mappa quando non c'è niente selezionato): scegli la foto; subito una finestra chiede da che altezza è stata scattata (*a piedi* 1,7 m, *da Street
   View* 2,5 m, *da una finestra* 6 m: un clic e si prosegue; si cambia poi in *Foto scattata*). Il fotoinserimento si apre al posto della mappa centrale (la colonna di sinistra
   resta) e la foto entra nell'elenco del progetto. **✕ Chiudi**, in alto a sinistra accanto al nome della foto, riporta alla mappa.
 - Ogni riga mostra il nome della foto e lo stato (*da iniziare*, *N punti · fotocamera da calcolare*,

@@ -1,4 +1,4 @@
-Nel riquadro **＋ Aggiungi**, gruppo *Segnaletica*:
+Nel riquadro **＋ Elemento**, gruppo *Segnaletica*:
 
 - **Stop**: linea di arresto (50 cm) larga quanto la corsia e, prima, la scritta STOP (lettere alte 1,6 m);
 - **Freccia dritto**, **Freccia a destra**, **Freccia dritto e a destra** (frecce lunghe 4,5 m).
@@ -21,7 +21,7 @@ Il segnale posato resta selezionato e a destra si apre il riquadro **Segnaletica
 - **trascinalo** sulla mappa per spostarlo; **Canc** (o *Elimina segnale*) lo toglie; un clic su un segnale lo seleziona.
 - strisce pedonali: sulla mappa compare il loro tracciato con i punti; **trascina un punto** per spostarlo, **doppio clic**
   sulla linea per aggiungerne uno, **Ctrl+clic** su un punto per toglierlo (anche l'attraversamento dritto si modifica così).
-- mentre un segnale è selezionato i pulsanti in alto sulla mappa (*Aggiungi elemento*, *Segnaletica*, *Gruppi*) non ci sono:
+- mentre un segnale è selezionato i pulsanti in alto sulla mappa (*+ Elemento*, *Segnaletica*, *Gruppi*) non ci sono:
   si chiude il riquadro (✕ o Esc) per tornare.
 
 La segnaletica si salva nel progetto, si annulla con Ctrl+Z e compare nella vista 3D, nell'esportazione 3D e DXF

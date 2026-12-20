@@ -50,12 +50,12 @@ sulla mappa, attive o no; DXF con o senza contesto, con o senza etichette). Il r
 guida di SpeedVision). A sinistra ci sono le schede **Gruppi (n) · Foto ins. (n) · Sezioni (n) · Elementi (n)** e, in fondo alla colonna, i **Livelli** (tra
 parentesi quante voci ci sono; si vede un riquadro alla volta). I riquadri per
 aggiungere o modificare un elemento compaiono a destra, sopra la mappa, solo quando servono: la mappa
-resta sempre a tutta larghezza. La scelta del tipo e della modalità di *Aggiungi elemento* si apre al centro; quando si
+resta sempre a tutta larghezza. La scelta del tipo e della modalità di *+ Elemento* si apre al centro; quando si
 comincia a disegnare il riquadro torna a destra. In fondo alla colonna di sinistra c'è sempre lo **stato** della
 finestra (*navigazione*, *aggiunta elemento*, *modifica elemento*, *edit sezione*, *edit fotoinserimento*, *modifica livelli*…): da
 lì dipendono i pulsanti di contesto, e la finestra è in un solo stato alla volta (entrando in uno si esce dall'altro). Sotto la
 mappa, centrate, le istruzioni del comando in corso; a destra le coordinate del puntatore. Nell'elenco
-dei livelli i riquadri dei livelli con un ruolo attivo (muri, marciapiedi, edifici 3D) sono più chiari di quelli di sfondo. Sulla mappa: **+ Aggiungi** in alto al centro; in basso a sinistra i pulsanti per mostrare o nascondere **Gruppi**, **Etichette**, **Sezioni** e **Foto ins.** e **Filtra elementi** (con sopra la scala); in basso a destra **3D**, **Adatta vista**, la rotazione
+dei livelli i riquadri dei livelli con un ruolo attivo (muri, marciapiedi, edifici 3D) sono più chiari di quelli di sfondo. Sulla mappa: **+ Elemento** in alto al centro; in basso a sinistra i pulsanti per mostrare o nascondere **Gruppi**, **Etichette**, **Sezioni** e **Foto ins.** e **Filtra elementi** (con sopra la scala); in basso a destra **3D**, **Adatta vista**, la rotazione
 e gli strumenti penna e testo.
 
 1. **Avvio** – al centro della mappa due pulsanti: a sinistra **Apri progetto** (un `.ciclo`, oppure un
@@ -86,12 +86,19 @@ e gli strumenti penna e testo.
    si vede ma non attira i punti. È accesa per tutti i livelli tranne gli *Edifici 3D* (i volumi dividono gli edifici con
    linee interne) e cambia da sola con il ruolo, finché non la tocchi. Premi
    **Conferma i livelli**: il riquadro si chiude in una riga di riepilogo (con *Modifica* per riaprirlo) e in alto sulla
-   mappa compare **+ Aggiungi**. Ruoli, visibilità e aggancio si salvano nel progetto.
+   mappa compare **+ Elemento**. Ruoli, visibilità e aggancio si salvano nel progetto.
    *Muretti e recinzioni* (proposto per i livelli DBGT MN_MAU e MU_SOS, e per i nomi con «recinz», «muret»,
    «sostegn»): nel 3D diventano muri alti quanto dice l'attributo dell'altezza, altrimenti 1,5 m; quelli disegnati come
    linee diventano muri spessi 25 cm. Sulla mappa si vedono come lo sfondo; la *Manovra mezzo* li considera ostacoli.
    Nei progetti già salvati il ruolo resta quello di prima: per averli in 3D si cambia con *Modifica*.
 
+   **Cambia il file dei livelli** (sotto *Nascondi oggetti*): il progetto prende i livelli da un altro file, per esempio un
+   ritaglio più largo, uno con i livelli che erano stati lasciati fuori o una versione aggiornata. Un GeoPackage piccolo si
+   usa subito; un file grande (oltre 25 MB) o in un altro formato (shapefile, zip della Regione, GeoJSON, KML, GML, DXF) si
+   apre nel ritaglio, e il GeoPackage salvato con *Salva e apri in CicloCAD* diventa il file dei livelli (*Annulla* torna al
+   progetto senza cambiare niente). Il disegno resta com'è: elementi, foto e vista non cambiano; ruoli e oggetti nascosti
+   restano per i livelli con lo stesso nome, gli altri si controllano con *Modifica*. Il file deve essere nello stesso
+   sistema di riferimento del progetto, altrimenti il programma lo dice e non cambia niente. Il cambio vale dopo *Salva*.
    **Nascondi oggetti** (sotto il riepilogo dei livelli): per togliere dalla scena singoli oggetti del GeoPackage, per
    esempio alcuni alberi del livello alberi o un edificio da demolire. Premuto il pulsante, il puntatore evidenzia l'oggetto
    sotto di sé (prima i punti, come gli alberi, poi il poligono più piccolo, poi le linee); un **clic lo nasconde**. Gli
@@ -101,13 +108,14 @@ e gli strumenti penna e testo.
    tutti** li rimette tutti. Gli oggetti nascosti spariscono dalla mappa, dagli agganci, dalle sezioni, dalla vista 3D,
    dall'esportazione 3D, dai fotoinserimenti, dalla VR e dal DXF; si salvano nel progetto (per posizione, quindi valgono
    anche riaprendo lo stesso GeoPackage) e si annullano con Ctrl+Z.
-3. **Aggiungi** – il pulsante in alto sulla mappa (o **+ Nuovo** nel riquadro *Elementi*, verde
+3. **+ Elemento** – il pulsante in alto sulla mappa (il riquadro si apre con il titolo *Seleziona il tipo di elemento*) (o **+ Nuovo** nel riquadro *Elementi*, verde
    con il riquadro incorniciato finché non c'è ancora nessun elemento) apre al centro della mappa il riquadro con tutto ciò
-   che si può aggiungere, in gruppi (in ordine alfabetico per colonna): **Stradale** (carreggiata, corsia, intersezione, sosta bus, rotatoria),
+   che si può aggiungere, in gruppi (in ordine alfabetico per colonna): **Stradale** (strada, carreggiata, corsia, intersezione, rotatoria),
    **Mobilità debole** (pista ciclabile, ciclopedonale, corsia ciclabile, marciapiede), **Sosta** (parcheggio filare, a pettine,
    a lisca), **Verde** (aiuola, albero, filare di
    alberi), **Segnaletica** (striscia gialla, stop, frecce, strisce pedonali), **Ingombri** (passo carraio a senso unico o a
-   doppio senso, manovra mezzo) e **Altro** (fotoinserimento, sezione). ✕ lo chiude; dopo «Salva» si chiude da solo.
+   doppio senso, manovra mezzo). ✕ lo chiude; dopo «Salva» si chiude da solo. Fotoinserimenti e sezioni non sono
+   qui: in navigazione (niente selezionato), accanto a *+ Elemento*, ci sono i pulsanti **+ Fotoinserimento** e **+ Sezione**.
    Scelto un elemento della strada o del verde, chiede come crearlo: **Disegna tracciato**,
    **Disegna poligono** o **Seleziona poligoni esistenti** (in cima al riquadro il pulsante **Aggiungi di nuovo:** con tipo
    e modalità, per esempio «Aggiungi di nuovo: Corsia · Tracciato › 1 bordo», ripete l'ultimo elemento creato: stesso
@@ -148,7 +156,7 @@ e gli strumenti penna e testo.
        riferimento**. Ogni vertebra è agganciata col nodo che sta sul bordo disegnato (rosso): se quel punto è sul
        contorno di un altro elemento lo segue, altrimenti resta fermo dov'è. Così cambiando la larghezza il bordo
        disegnato non si sposta. Il bordo di riferimento fa anche da «lato marciapiede» per gli stalli dei parcheggi, la
-       sosta bus, la striscia delle corsie ciclabili e il cordolo. Anche *Aggiungi a sinistra / a destra* crea un tracciato su interasse, agganciato al
+       sosta bus, la striscia delle corsie ciclabili e il cordolo. Anche il «+» a lato del tracciato crea un tracciato su interasse, agganciato al
        contorno dell'elemento di partenza. Aprendo un progetto fatto prima, i suoi tracciati a un
        bordo diventano da soli tracciati su interasse (possono spostarsi di qualche centimetro).
      - **Due bordi** (`| ▢ |`): l'elemento sta tra due linee che disegni tu: prima la **linea di demarcazione a destra**, poi
@@ -157,7 +165,10 @@ e gli strumenti penna e testo.
        l'elemento si salva. Le due linee possono avere lunghezze e versi diversi; se una è agganciata a un elemento, il
        nuovo elemento lo segue quando cambia. Le due linee si modificano **insieme**: doppio clic sull'elemento
        (o *Modifica le linee* nel suo riquadro) mostra i punti di tutte e due; si lavora sulla linea di cui tocchi un punto
-       (quella attiva è continua, l'altra tratteggiata); un clic fuori dalle linee (o Invio, o ✕) chiude la modifica di entrambe. Esc durante il disegno annulla tutte e due.
+       (quella attiva è continua, l'altra tratteggiata); un clic fuori dalle linee (o Invio, o ✕) chiude la modifica di entrambe.
+       Anche qui c'è la **calamita**: se due punti consecutivi della linea attiva sono agganciati allo stesso bordo di un
+       elemento (o alla stessa linea della mappa), a metà del tratto compare la calamita; un clic e il tratto segue quel
+       contorno (spigoli compresi) anche quando cambia, la calamita barrata lo riporta dritto. Esc durante il disegno annulla tutte e due.
      - **Interasse** (`▢|▢`): l'elemento sta metà per parte (es. carreggiata).
        In *Modifica la linea* ogni punto dell'interasse ha una **vertebra**: il punto stesso e **due nodi sui bordi**
        (rombi), uno per lato, collegati da un tratteggio. Si modella il tracciato trascinando i tre nodi:
@@ -182,7 +193,7 @@ e gli strumenti penna e testo.
        linee della mappa si sovrappongono (succede spesso nei dati regionali: edifici e loro volumi, marciapiedi e aree
        stradali) vale quella del livello più adatto: muri, poi marciapiedi, recinzioni, sfondo, edifici 3D. Si seguono solo i
        livelli con la calamita (*Aggancia bordi*) accesa (vedi *Livelli*). Le icone
-       si vedono solo in *Modifica linea*. *Aggiungi a sinistra / a destra* crea un elemento con due sole vertebre, ai capi, che segue tutto il
+       si vedono solo in *Modifica linea*. Il «+» a lato del tracciato crea un elemento con due sole vertebre, ai capi, che segue tutto il
        bordo dell'elemento di partenza.
        **Doppio clic** sull'interasse o su uno dei due bordi: aggiunge lì un punto, cioè una nuova vertebra.
        **Pulsante S / I**: in *Modifica linea*, a metà di ogni tratto dell'interasse c'è un tondino con una «S»: un clic
@@ -272,6 +283,14 @@ e gli strumenti penna e testo.
      cerchio dell'isola), e trascinando il centro la si sposta. L'isola è rialzata con il cordolo e l'erba, l'anello ha la
      striscia bianca sul bordo esterno; superficie = anello, estensione = circonferenza esterna.
 
+   - *Strada* (gruppo *Stradale*): la via intera, da un fronte all'altro, che **contiene gli altri elementi**. Si disegna
+     come la carreggiata (bordo, interasse, riempimento o poligono; predefinita 12 m) e **sta sotto a tutto**: sulla mappa è
+     una campitura leggera con il bordo tratteggiato. Nella scheda **Opzioni** ha le **Caratteristiche della strada**:
+     tipo (Codice della strada, art. 2), limite di velocità, senso unico, passaggio del bus, ZTL. Le **sezioni** che stanno
+     dentro una strada usano queste caratteristiche per la verifica delle larghezze (se le cambi nel riquadro della
+     sezione, cambiano per tutta la strada). Non è una superficie da costruire: non compare nelle sezioni, nel 3D, nei
+     fotoinserimenti, nei totali e negli sconfinamenti; nel DXF va sul layer `CD_STRADA`. Un clic dentro la strada dove
+     non c'è altro la seleziona; il doppio clic invece sceglie l'area della mappa sotto il punto, come fuori dalle strade.
    - *Intersezione* (gruppo *Stradale*): l'area di carreggiata che **unisce più corsie** in un incrocio. Disegnate prima le
      corsie (o carreggiate, piste…) che arrivano all'incrocio, scelto il tipo si fa **clic sulla testata di ogni corsia da
      unire**, cioè sul bordo dove finisce. Si scelgono **solo le testate**, mai i lati lunghi: per una corsia a tracciato

@@ -4,7 +4,7 @@ Il riquadro **Gruppi** (a sinistra, sopra *Elementi*) serve a raggruppare elemen
 strada, e a tenerne **più versioni** nello stesso progetto, da accendere e spegnere.
 
 - **Maiusc+clic** (o Ctrl+clic) sugli **elementi disegnati** per sceglierne uno o più (un altro Maiusc+clic lo
-  toglie dalla scelta). In alto, al posto di *Aggiungi elemento* e *Crea elemento*, compaiono:
+  toglie dalla scelta). In alto, al posto di *+ Elemento* e *Crea elemento*, compaiono:
   - **Crea gruppo**: un nuovo gruppo con gli elementi scelti (il nome si può scrivere subito);
   - **Aggiungi a gruppo ▾**: l'elenco dei gruppi, ciascuno con il suo colore; gli elementi scelti vanno in quello.
   - **Unisci** (solo se gli elementi scelti sono tutti poligoni e si toccano, anche con fessure fino a 5 cm): diventano
@@ -29,7 +29,7 @@ strada, e a tenerne **più versioni** nello stesso progetto, da accendere e speg
 - **(+)** nella riga attiva la **modifica del gruppo**: clicca sulla mappa gli elementi da mettere nel gruppo (un
   altro clic su un elemento lo toglie); i bordi del gruppo diventano più spessi. In alto, al posto di *Aggiungi
   elemento*, c'è solo **Salva gruppo «nome»**: premilo (o Esc) per finire. Un elemento sta in un solo gruppo.
-- I pulsanti in alto sulla mappa cambiano con la modalità: normale → *Aggiungi elemento*; modifica di un gruppo →
+- I pulsanti in alto sulla mappa cambiano con la modalità: normale → *+ Elemento*; modifica di un gruppo →
   *Salva gruppo*; elementi scelti con Maiusc/Ctrl+clic → *Crea gruppo* e *Aggiungi a gruppo*; aree della mappa
   scelte → *Crea elemento*.
 - **Clic sul gruppo** (sul nome o sulla riga): la mappa lo **inquadra per intero** e mostra **solo i bordi dei suoi

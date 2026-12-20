@@ -91,6 +91,7 @@ Nel repository il codice sta nella cartella `src` e il sito web nella cartella `
 | `IO/ProjectPackage.cs`, `SharePackageWindow.axaml`, `FileAssociations.cs` | pacchetto `.ciclozip` (creazione ed estrazione), finestra «Condividi progetto», doppio clic sui file su Windows |
 | `ClipView.axaml`, `Controls/ClipCanvas.cs`, `IO/DbgtNames.cs` | ritaglio, dentro la finestra principale (nomi leggibili delle classi DBGT) |
 | `MainWindowComuni.cs`, `IO/ComuniCatalog.cs` | nuovo progetto: scelta del comune, file pronti da scaricare (`comuni.csv` di *ciclocad-dati*) |
+| `Controls/WebBase.cs`, `IO/WebTiles.cs`, `MainWindowOrtho.cs`, `MainWindowWms.cs`, `IO/WmsCatalog.cs` | mappe di sfondo da internet: OSM, ortofoto e servizi WMS tematici (catalogo delle Regioni) |
 | `IO/Export3D.cs`, `IO/Textures.cs`, `Export3DWindow.axaml` | esportazione 3D in glTF/GLB, texture generate, finestra |
 | `IO/PhotoMatch.cs`, `IO/PhotoRender.cs`, `PhotoView.axaml`, `Controls/PhotoCanvas.cs`, `Controls/PickMapCanvas.cs` | fotoinserimento: calcolo della fotocamera, disegno sulla foto, finestra |
 | `IO/CarRemoval.cs` | rimozione delle auto: rilevamento (YOLOX), sagome (SAM), appoggio a terra e confronto con il progetto, ricostruzione (LaMa) con ONNX Runtime |

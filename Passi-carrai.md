@@ -1,10 +1,10 @@
 # Ingombri: passi carrai e manovre dei mezzi
 
-Nel riquadro **＋ Aggiungi**, gruppo *Ingombri*, ci sono **Passo carraio** (a senso unico o a doppio senso) e **Manovra mezzo**.
+Nel riquadro **＋ Elemento**, gruppo *Ingombri*, ci sono **Passo carraio** (a senso unico o a doppio senso) e **Manovra mezzo**.
 
 ## Passo carraio
 
-*＋ Aggiungi → Passo carraio* serve a capire dove una sosta impedirebbe di entrare o uscire da un
+*＋ Elemento → Passo carraio* serve a capire dove una sosta impedirebbe di entrare o uscire da un
 ingresso carrabile, per esempio in una strada stretta. Si sceglie **Su strada a senso unico** o **Su strada a doppio senso**.
 
 Il passo carraio si disegna come una **T**:
@@ -38,7 +38,7 @@ nel DXF (layer `CD_PASSI_CARRAI` per la T, `CD_MANOVRE` per l'area).
 
 ## Manovra mezzo
 
-*＋ Aggiungi → Manovra mezzo* mostra lo spazio che occupa un mezzo lungo un percorso qualsiasi (una svolta in un incrocio,
+*＋ Elemento → Manovra mezzo* mostra lo spazio che occupa un mezzo lungo un percorso qualsiasi (una svolta in un incrocio,
 l'ingresso in un cortile, un'inversione). Clic sui punti del percorso, doppio clic o Invio per finire, Backspace toglie
 l'ultimo punto, Esc annulla. La linea è il percorso del **centro dell'asse anteriore** (dove il conducente porta il mezzo): i punti cliccati
 fanno da guida e in ogni angolo il percorso diventa una **curva** con il raggio di sterzata minimo del mezzo (la spezzata

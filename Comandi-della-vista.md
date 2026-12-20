@@ -30,7 +30,7 @@ legge l'angolo; un altro clic su *Ruota*, o Esc, toglie l'asticella. Quando il d
 un terzo pulsante con l'angolo (es. «+30° · N ↑»): premilo per tornare con il nord in alto. La rotazione
 cambia solo la vista (coordinate, DXF, 3D ed esportazioni non cambiano) e si salva nel progetto.
 
-**Mappe di sfondo (OSM e ortofoto)**: in basso a destra, accanto a **3D**, due pulsanti mettono una mappa da internet
+**Mappe di sfondo (OSM, ortofoto e WMS)**: in basso a destra, accanto a **3D**, tre pulsanti mettono una mappa da internet
 sotto il disegno (edifici e marciapiedi esistenti diventano semitrasparenti per lasciarla vedere). Gli stessi pulsanti ci
 sono anche nella **vista 3D**, dove la mappa è stesa a terra sotto edifici ed elementi (più definita vicino al punto guardato):
 - **OSM** accende e spegne la mappa OpenStreetMap;
@@ -40,6 +40,13 @@ sono anche nella **vista 3D**, dove la mappa è stesa a terra sotto edifici ed e
   più livelli (anni diversi) compare un menu per sceglierlo. **Opacità** rende le foto più o meno trasparenti;
   in **Aggiungi un servizio WMS** si incolla il link di qualsiasi servizio WMS (anche quello «GetCapabilities»): resta
   nell'elenco, sotto *Link aggiunti*, e si toglie con ✕.
+- **WMS** apre il riquadro **Servizi WMS**: servizi tematici delle Regioni, con le immagini **trasparenti sopra le ortofoto**.
+  Ci sono il catasto dell'Agenzia delle Entrate (tutta Italia), per la Lombardia le mappe catastali, gli ambiti di
+  rigenerazione e la Rete Natura 2000, per il Piemonte la BDTRE (viabilità e base cartografica), per l'Emilia-Romagna la
+  carta tecnica e il DBTR, per la Toscana la CTR e per il Veneto i servizi dell'IDT (CTRN, itinerari ciclabili…). In alto
+  quelli della zona del progetto, sotto le altre regioni. Ogni servizio ha un occhio; il menu sceglie il livello da mostrare
+  (anche un gruppo, che li mostra tutti insieme). **Opacità** e **Aggiungi un servizio WMS** funzionano come per le ortofoto.
+  Si apre un riquadro alla volta: aprendo *WMS* si chiude *Ortofoto* e viceversa.
 
 Le immagini arrivano a pezzi mentre ti sposti e restano qualche giorno in una cartella del PC, così tornando sulla stessa
 zona compaiono subito. Servono internet e un servizio che risponda: se non risponde, nel riquadro compare il motivo.
@@ -48,7 +55,7 @@ DXF, 3D o pacchetti. In basso a sinistra compare sempre la fonte. Le scelte rest
 
 **Vista 3D**: il pulsante **3D** in basso a destra, accanto ad *Adatta vista*, mostra la mappa in tre dimensioni: edifici
 con le altezze dei dati e le facciate (finestre, persiane, vetrine e portoni, le stesse dell'esportazione 3D), elementi del progetto
-rialzati con i cordoli, segnaletica e alberi. Si guarda e basta: per disegnare e modificare si torna al 2D (pulsante **2D**, oppure *Aggiungi elemento*).
+rialzati con i cordoli, segnaletica e alberi. Si guarda e basta: per disegnare e modificare si torna al 2D (pulsante **2D**, oppure *+ Elemento*).
 - **trascina** con il tasto sinistro per ruotare attorno al centro e inclinare la vista;
 - **trascina** con il tasto destro o centrale per spostarti; **rotella** per avvicinarti o allontanarti;
 - *Adatta vista* inquadra il progetto.
